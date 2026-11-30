@@ -97,7 +97,10 @@ export const en = {
         title: 'Concept sites',
         text: 'Sites for made-up local businesses that show what yours could look like. Each one loads almost instantly on any phone.',
       },
-      apps: { title: 'Apps and systems', text: 'Windows apps, a team workspace, internal finance systems and my thesis project.' },
+      apps: {
+        title: 'Apps and systems',
+        text: 'Windows apps, a 3D anatomy web app, a team workspace, internal finance systems and my thesis project.',
+      },
     },
     links: {
       visit: 'Visit live site',
@@ -108,6 +111,7 @@ export const en = {
       noteClassified: 'Proprietary system under NDA — details on request.',
     },
     screenshotAlt: (title: string) => `Screenshot of the ${title} website`,
+    appScreenshotAlt: (title: string) => `Screenshot of the ${title} app`,
     items: {
       'advokat-vladic': {
         kind: 'Law office website',
@@ -155,6 +159,28 @@ export const en = {
           'Cake builder: pick flavour, size, frosting, decorations and writing, with a live drawing, a cut slice and the price.',
           'Every cake is drawn in the browser, so there are no photos to load.',
           'Order request form, reviews and opening hours with a live “open now / closed” badge (demo: nothing is sent).',
+        ],
+      },
+      'prime-mover': {
+        kind: '3D anatomy web app',
+        summary:
+          'Pick an exercise and a 3D body lights up the muscles doing the work, ranked by how hard they work, with the research behind it. Made for personal trainers and their clients.',
+        highlights: [
+          '128 exercises and 86 muscles on a male or female body you can turn, peel back layer by layer, or see as an x-ray.',
+          'Each muscle role has its own colour and pattern, so the body stays readable for colour-blind viewers.',
+          'Evidence for every exercise, with 71 cited studies, each one checked.',
+          'Works on a phone, and every exercise and muscle has its own link a trainer can send to a client. In English and Serbian.',
+        ],
+      },
+      framedoctor: {
+        kind: 'Windows app for smoother games',
+        summary:
+          'A small tray app that finds what really costs a PC frames in games, prepares the PC while you play, and explains each stutter.',
+        highlights: [
+          'Health Check finds lost performance, such as a monitor stuck at 60 Hz or memory running below its rated speed, and fixes what it safely can.',
+          'Session Mode prepares the PC when a game starts and puts everything back when it closes, even after a crash.',
+          'Stutter Detective records every frame of a session and names what else was busy at each spike.',
+          'No “booster” tweaks and nothing injected into games. Nothing changes without your click, and every change can be undone.',
         ],
       },
       keepitincheck: {
@@ -308,6 +334,8 @@ export const en = {
     readoutIn: 'in these projects:',
     readoutNone: 'is part of my everyday work rather than one listed project.',
     hint: 'Pick a tool to see which of my projects use it.',
+    workflowText: 'The rules, guardrails and process these agents work by are public:',
+    workflowLink: 'claude-workflow on GitHub',
   },
   experience: {
     title: 'Experience',

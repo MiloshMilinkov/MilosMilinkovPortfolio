@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue'
 import { useI18n } from '../../i18n/index.ts'
 import { projects } from '../../data/projects.ts'
+import { site } from '../../data/site.ts'
 import { skillGroups, skills } from '../../data/skills.ts'
 import type { Skill, SkillGroup } from '../../data/types.ts'
 import { projectsUsing } from '../../lib/skillUsage.ts'
+import ExternalLink from '../ui/ExternalLink.vue'
 import SectionHeading from '../ui/SectionHeading.vue'
 
 const TIER_SEGMENTS: Record<Skill['tier'], number> = { core: 3, proficient: 2, familiar: 1 }
@@ -56,7 +58,12 @@ function toggleSkill(skill: Skill) {
         id="skills-title"
         :title="t.skills.title"
         :lede="t.skills.lede"
-      />
+      >
+        <p class="skills__workflow">
+          {{ t.skills.workflowText }}
+          <ExternalLink :href="site.workflow">{{ t.skills.workflowLink }}</ExternalLink>
+        </p>
+      </SectionHeading>
 
       <div class="skills__console card">
         <div class="skills__tabs" role="tablist" :aria-label="t.skills.tablistLabel" aria-orientation="horizontal">
@@ -131,6 +138,12 @@ function toggleSkill(skill: Skill) {
 </template>
 
 <style scoped>
+.skills__workflow {
+  margin: 0;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
 .skills__console {
   padding: clamp(1rem, 0.75rem + 1.2vw, 2rem);
 }

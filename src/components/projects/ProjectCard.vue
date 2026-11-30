@@ -53,7 +53,7 @@ function onCardClick(event: MouseEvent) {
           :base="`projects/${project.image}`"
           :widths="[640, 960, 1280]"
           :sizes="SIZES[size]"
-          :alt="t.projects.screenshotAlt(project.title)"
+          :alt="(project.desktop || project.ownApp ? t.projects.appScreenshotAlt : t.projects.screenshotAlt)(project.title)"
           :width="1280"
           :height="800"
         />

@@ -21,6 +21,8 @@ export const skills: Skill[] = [
   { id: 'react', label: 'React', group: 'frontend', tier: 'familiar' },
   { id: 'angular', label: 'Angular', group: 'frontend', tier: 'familiar' },
   { id: 'tailwind', label: 'Tailwind CSS', group: 'frontend', tier: 'familiar' },
+  { id: 'svelte', label: 'Svelte', group: 'frontend', tier: 'familiar' },
+  { id: 'threejs', label: 'three.js', group: 'frontend', tier: 'familiar' },
   // Data
   { id: 'mssql', label: 'Microsoft SQL Server', group: 'data', tier: 'core' },
   { id: 'ssis', label: 'SSIS', group: 'data', tier: 'proficient' },

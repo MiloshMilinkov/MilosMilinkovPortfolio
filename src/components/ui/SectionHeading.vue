@@ -15,6 +15,7 @@ withDefaults(
   <header class="section-heading" :class="`section-heading--${align}`">
     <h2 :id="id" tabindex="-1">{{ title }}</h2>
     <p v-if="lede" class="section-heading__lede">{{ lede }}</p>
+    <slot />
   </header>
 </template>
 

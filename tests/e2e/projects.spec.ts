@@ -2,13 +2,13 @@ import { expect, test, type Page } from '@playwright/test'
 
 const card = (page: Page, id: string) => page.locator(`#projects [data-project="${id}"]`)
 
-test('groups ten projects into client sites, concept sites and apps', async ({ page }) => {
+test('groups twelve projects into client sites, concept sites and apps', async ({ page }) => {
   await page.goto('/')
   const group = (id: string) => page.locator(`#projects .group--${id} [data-project]`)
-  await expect(page.locator('#projects [data-project]')).toHaveCount(10)
+  await expect(page.locator('#projects [data-project]')).toHaveCount(12)
   await expect(group('client')).toHaveCount(2)
   await expect(group('concept')).toHaveCount(3)
-  await expect(group('apps')).toHaveCount(5)
+  await expect(group('apps')).toHaveCount(7)
   await expect(page.locator('#projects .archive')).toHaveCount(0)
   await expect(page.locator('#projects').getByRole('heading', { level: 3 })).toHaveText([
     'Client websites',
@@ -45,6 +45,7 @@ test('desktop apps link to their source with a desktop-app note', async ({ page 
   for (const [id, repo] of [
     ['keepitincheck', 'KeepItInCheck'],
     ['disksweep', 'DiskSweep'],
+    ['framedoctor', 'FrameDoctor'],
   ]) {
     const c = card(page, id!)
     await expect(c.locator('[data-status]')).toHaveText('Source only')
@@ -84,6 +85,18 @@ test('concept sites link to the live demo and say they are concepts', async ({ p
     await expect(c).toContainText('Concept site')
     await expect(c.getByRole('link', { name: /Visit live site/ })).toHaveAttribute('href', url!)
   }
+})
+
+test('my own live app sits with the apps, linking to the app and its source', async ({ page }) => {
+  await page.goto('/')
+  const prime = page.locator('#projects .group--apps [data-project="prime-mover"]')
+  await expect(prime.locator('[data-status]')).toHaveText('Live')
+  await expect(prime.locator('.browser-bar')).toContainText('prime-mover.milos300399.workers.dev')
+  await expect(prime.getByRole('link', { name: /Visit live site/ })).toHaveAttribute(
+    'href',
+    'https://prime-mover.milos300399.workers.dev/',
+  )
+  await expect(prime.getByRole('link', { name: /^Source/ })).toHaveAttribute('href', 'https://github.com/MiloshMilinkov/PrimeMover')
 })
 
 test('the hero counts only real client sites', async ({ page }) => {

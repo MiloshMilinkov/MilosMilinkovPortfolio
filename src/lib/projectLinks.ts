@@ -35,8 +35,8 @@ export function resolveProjectLink(p: Project, text: LinkText): ResolvedProjectL
   }
 }
 
-/** A hosted site for a real client (concept sites are live too, but not client work). */
-export const isClientSite = (p: Project): boolean => p.status === 'live' && !p.concept
+/** A hosted site for a real client (concept sites and my own apps are live too, but not client work). */
+export const isClientSite = (p: Project): boolean => p.status === 'live' && !p.concept && !p.ownApp
 
 export type ProjectGroup = 'client' | 'concept' | 'apps'
 export type CardSize = 'large' | 'medium' | 'small'

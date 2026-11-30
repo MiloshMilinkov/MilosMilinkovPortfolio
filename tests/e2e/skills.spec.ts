@@ -48,8 +48,8 @@ test('skills show their level and how many projects use them', async ({ page }) 
   const vue = skills.getByRole('button', { name: /Vue\.js/ })
   await expect(vue).toContainText('Core')
   await expect(vue).toContainText('Used in 2 projects')
-  await expect(skills.getByRole('button', { name: /React/ })).toContainText('Used in 2 projects')
-  await expect(skills.getByRole('button', { name: /Tailwind/ })).toContainText('Used in 1 project')
+  await expect(skills.getByRole('button', { name: /React/ })).toContainText('Used in 3 projects')
+  await expect(skills.getByRole('button', { name: /Tailwind/ })).toContainText('Used in 2 projects')
 })
 
 test('selecting a skill lists the projects that use it', async ({ page }) => {
@@ -61,4 +61,11 @@ test('selecting a skill lists the projects that use it', async ({ page }) => {
   await expect(vue).toHaveAttribute('aria-pressed', 'true')
   const readout = skills.locator('.readout')
   await expect(readout.getByRole('listitem')).toHaveText(VUE_PROJECTS)
+})
+
+test('links to the public rules and process behind the AI workflow', async ({ page }) => {
+  await page.goto('/')
+  const link = page.locator('#skills').getByRole('link', { name: /claude-workflow on GitHub/ })
+  await expect(link).toHaveAttribute('href', 'https://github.com/MiloshMilinkov/claude-workflow')
+  await expect(link).toHaveAttribute('target', '_blank')
 })

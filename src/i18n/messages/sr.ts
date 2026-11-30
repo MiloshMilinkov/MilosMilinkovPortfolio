@@ -96,7 +96,7 @@ export const sr: Messages = {
       },
       apps: {
         title: 'Aplikacije i sistemi',
-        text: 'Aplikacije za Windows, radni prostor za timove, interni finansijski sistemi i moj diplomski projekat.',
+        text: 'Aplikacije za Windows, veb aplikacija za 3D anatomiju, radni prostor za timove, interni finansijski sistemi i moj diplomski projekat.',
       },
     },
     links: {
@@ -108,6 +108,7 @@ export const sr: Messages = {
       noteClassified: 'Interni sistem pod ugovorom o poverljivosti — detalji na upit.',
     },
     screenshotAlt: (title: string) => `Snimak ekrana sajta ${title}`,
+    appScreenshotAlt: (title: string) => `Snimak ekrana aplikacije ${title}`,
     items: {
       'advokat-vladic': {
         kind: 'Sajt advokatske kancelarije',
@@ -154,6 +155,28 @@ export const sr: Messages = {
           'Konfigurator torte: ukus, veličina, boja fila, ukrasi i natpis, uz crtež uživo, presek torte i cenu.',
           'Svaka torta se crta u pregledaču, pa nema fotografija za učitavanje.',
           'Forma za porudžbinu, utisci kupaca i radno vreme sa oznakom „otvoreno / zatvoreno“ uživo (demo: ništa se ne šalje).',
+        ],
+      },
+      'prime-mover': {
+        kind: 'Veb aplikacija za 3D anatomiju',
+        summary:
+          'Izaberete vežbu i 3D telo osvetli mišiće koji je izvode, poređane po tome koliko rade, uz istraživanja na kojima se to zasniva. Napravljena za lične trenere i njihove klijente.',
+        highlights: [
+          '128 vežbi i 86 mišića na muškom ili ženskom telu koje možete da okrećete, otkrivate sloj po sloj ili gledate kao rendgenski snimak.',
+          'Svaka uloga mišića ima svoju boju i šaru, pa je telo čitljivo i osobama koje ne razlikuju boje.',
+          'Dokazi za svaku vežbu, sa 71 citiranom studijom, od kojih je svaka proverena.',
+          'Radi na telefonu, a svaka vežba i svaki mišić imaju svoj link koji trener može da pošalje klijentu. Na engleskom i srpskom.',
+        ],
+      },
+      framedoctor: {
+        kind: 'Windows aplikacija za glatkije igre',
+        summary:
+          'Mala aplikacija u sistemskoj traci koja pronalazi šta zaista oduzima frejmove u igrama, priprema računar dok igrate i objašnjava svako seckanje.',
+        highlights: [
+          'Health Check pronalazi izgubljene performanse, npr. monitor zaglavljen na 60 Hz ili memoriju sporiju od deklarisane, i ispravlja ono što može bezbedno.',
+          'Session Mode priprema računar kada igra počne i sve vraća kada se zatvori, čak i posle pada.',
+          'Stutter Detective beleži svaki frejm sesije i imenuje šta je još radilo u trenutku svakog skoka.',
+          'Bez „bustera“ i bez ubacivanja u igre. Ništa se ne menja bez vašeg klika i svaka promena može da se poništi.',
         ],
       },
       keepitincheck: {
@@ -295,6 +318,8 @@ export const sr: Messages = {
     readoutIn: 'u ovim projektima:',
     readoutNone: 'je deo mog svakodnevnog rada, a ne jednog navedenog projekta.',
     hint: 'Izaberite alat da vidite koji ga moji projekti koriste.',
+    workflowText: 'Pravila, zaštite i proces po kojima ovi agenti rade su javni:',
+    workflowLink: 'claude-workflow na GitHub-u',
   },
   experience: {
     title: 'Iskustvo',
