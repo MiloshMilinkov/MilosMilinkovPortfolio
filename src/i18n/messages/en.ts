@@ -15,11 +15,11 @@ export interface ProjectText {
  */
 export const en = {
   meta: {
-    title: 'Miloš Milinkov — Websites & Web Apps for Businesses',
+    title: 'Miloš Milinkov — Software engineer & web developer',
     description:
-      'Miloš Milinkov builds fast, search-friendly websites and web apps for businesses: designed, developed and hosted from Belgrade, Serbia.',
-    ogImageAlt: 'Miloš Milinkov — fast, modern websites and web apps for businesses',
-    jobTitle: 'Full-stack web developer',
+      'Software engineer at Euronet Worldwide and independent web developer in Belgrade. Explore my financial systems work, client websites and personal apps.',
+    ogImageAlt: 'Miloš Milinkov — Software engineer & web developer',
+    jobTitle: 'Software engineer',
   },
   a11y: {
     skip: 'Skip to content',
@@ -28,37 +28,27 @@ export const en = {
   },
   header: {
     menu: 'Menu',
-    cta: 'Start a project',
+    cta: 'Get in touch',
     languages: 'Language',
   },
   nav: {
-    services: 'Services',
     projects: 'Work',
-    process: 'Process',
-    hosting: 'Hosting',
+    experience: 'Experience',
+    skills: 'Skills',
+    services: 'Services',
     about: 'About',
-    contact: 'Contact',
   },
   hero: {
-    pill: 'Websites and web apps for businesses',
-    headline: 'Fast, modern websites that bring you clients.',
-    lead: 'I’m Miloš, a full-stack developer in Belgrade. I design, build and host websites and web apps for businesses: quick on every phone, easy to find on Google, and looked after once they launch.',
-    primary: 'Start a project',
-    secondary: 'See my work',
-    roleLine: 'Full-stack web developer in Belgrade',
+    headline: 'Miloš Milinkov',
+    roleLine: 'Software engineer & web developer',
+    lead: 'Since 2022, I’ve built invoicing and reporting systems at Euronet Worldwide. I also design, build and maintain websites and web apps for businesses.',
+    primary: 'See my work',
+    secondary: 'Start a project',
     portraitAlt: 'Portrait of Miloš Milinkov',
-    liveValue: (n: number) => `${n} client sites live`,
-    liveText: 'A law office and a fitness coach, both built, launched and maintained by me.',
-    statsLabel: 'At a glance',
-    stats: {
-      years: 'years in production',
-      projects: 'projects built',
-      pagespeed: 'PageSpeed score on this site (mobile)',
-    },
   },
   services: {
-    title: 'What I can build for you',
-    lede: 'From a first business website to a custom web app, designed, built and hosted by one developer who answers your emails.',
+    title: 'Web development for businesses',
+    lede: 'You work directly with me, from deciding what the site needs to making changes after launch.',
     includesLabel: (title: string) => `${title} includes`,
     items: {
       websites: {
@@ -68,8 +58,8 @@ export const en = {
       },
       'web-apps': {
         title: 'Web apps and dashboards',
-        summary: 'Custom tools for your business: client portals, admin panels, internal dashboards and workflows.',
-        includes: ['Fast, responsive interface', 'Secure server and API', 'Reliable database', 'Logins and user roles'],
+        summary: 'I build client portals and dashboards around the way your team works, with different permissions for each role.',
+        includes: ['Responsive dashboards', 'Server and API', 'Database design', 'Logins and user roles'],
       },
       content: {
         title: 'Content you can edit',
@@ -78,154 +68,124 @@ export const en = {
       },
       care: {
         title: 'Hosting, speed and care',
-        summary: 'Deployment, domain and SSL, security headers and ongoing updates, so the site stays fast and online.',
-        includes: ['Fast global hosting', 'Custom domain and SSL', 'Security best practices', 'Updates and fixes'],
+        summary: 'I connect your domain, handle the launch and keep the site up to date as your business changes.',
+        includes: ['Hosting setup', 'Domain and SSL', 'Security headers', 'Updates and fixes'],
       },
     },
-    ctaText: 'Not sure what you need? Describe your business and I’ll suggest the simplest option, with a free quote.',
+    ctaText: 'Tell me who the site is for and what they need to do. I’ll suggest a scope and give you a free quote.',
     ctaButton: 'Get a free quote',
   },
   projects: {
     title: 'Selected work',
-    lede: 'Client sites and concept sites you can visit today, plus apps and systems I’ve built.',
+    navigation: 'Project categories',
     archiveTitle: 'More on GitHub',
     highlightsLabel: 'Key features',
-    status: { live: 'Live', source: 'Source only', classified: 'Classified' },
+    enlarge: (title: string) => `Enlarge screenshot of ${title}`,
+    actualSize: 'Actual size',
+    close: 'Close preview',
+    status: { live: 'Live', source: 'Source only', classified: 'Internal' },
     groups: {
-      client: { title: 'Client websites', text: 'Live sites for real businesses, built, launched and looked after by me.' },
-      concept: {
-        title: 'Concept sites',
-        text: 'Sites for made-up local businesses that show what yours could look like. Each one loads almost instantly on any phone.',
-      },
-      apps: {
-        title: 'Apps and systems',
-        text: 'Windows apps, a 3D anatomy web app, a team workspace, internal finance systems and my thesis project.',
-      },
+      client: { title: 'Client websites', label: 'Clients' },
+      apps: { title: 'Applications & systems', label: 'Apps' },
+      concept: { title: 'Concept sites', label: 'Concepts' },
     },
     links: {
       visit: 'Visit live site',
       source: 'Source',
       viewSource: 'View source on GitHub',
-      noteSource: 'Not publicly hosted — view the source on GitHub.',
-      noteDesktop: 'Windows desktop app — view the source on GitHub.',
-      noteClassified: 'Proprietary system under NDA — details on request.',
+      noteSource: 'No hosted demo',
+      noteDesktop: 'Personal Windows app',
+      noteClassified: 'Covered by a confidentiality agreement.',
     },
     screenshotAlt: (title: string) => `Screenshot of the ${title} website`,
     appScreenshotAlt: (title: string) => `Screenshot of the ${title} app`,
     items: {
       'advokat-vladic': {
-        kind: 'Law office website',
-        summary: 'A fast law office website with a blog the office runs itself, and search-friendly tags on every page.',
+        kind: 'Law office',
+        summary: 'I built a live preview so the law office can check articles before publishing them. I also migrated 11 articles from the old site.',
         highlights: [
-          'Admin blog editor with a live preview.',
-          '11 existing articles moved into the new site.',
-          'Sitemap and per-page SEO for practice areas and articles.',
+          'Each practice area and article has its own search metadata.',
+          'A sitemap helps search engines find both types of pages.',
         ],
       },
       arizonalifts: {
-        kind: 'Fitness coach website',
-        summary: 'Website for fitness trainer @arizonalifts, which I develop, host and maintain.',
+        kind: 'Personal training',
+        summary: 'I put the coach’s programmes and recent posts on one mobile-friendly page. She can share a single link with prospective clients.',
         highlights: [
-          'Fast, mobile-first single-page site on the client’s own domain.',
-          'Latest Instagram and TikTok posts on the page, and rich previews when the link is shared.',
-          'Ongoing development and maintenance for the client.',
+          'The page shows recent Instagram and TikTok posts and has a custom preview when shared.',
+          'I host and maintain the site on the coach’s own domain.',
         ],
       },
       'little-fern-coffee': {
-        kind: 'Concept site for a neighbourhood coffee bar',
-        summary:
-          'A showcase site for a made-up coffee bar, built to show local businesses what their website could look like.',
+        kind: 'Concept site · café',
+        summary: 'Is the café open right now? The page checks Belgrade time and highlights today’s hours alongside a chalkboard menu.',
         highlights: [
-          'Live “open now / closed” badge based on Belgrade time.',
-          'Chalkboard menu with tabs for coffee, other drinks and pastries.',
-          'Opening hours with today highlighted, an events list and an illustrated map.',
+          'Separate tabs for coffee, other drinks and pastries.',
+          'An illustrated map and upcoming events help visitors plan a visit.',
         ],
       },
       'mabels-chair': {
-        kind: 'Concept site for a hair studio and barber',
-        summary:
-          'A showcase site for a made-up hair studio and barber, built to show local businesses what their website could look like.',
+        kind: 'Concept site · hair studio',
+        summary: 'Visitors can compare prices, see the team’s work and try a booking form beside the opening hours.',
         highlights: [
-          'Lit vanity-mirror hero with a live “open now / closed” badge.',
-          'Price list, gallery of recent work, team and reviews.',
-          'Booking request form beside the address and opening hours (demo: nothing is sent).',
+          'A lit mirror frames the opening image. A live indicator shows whether the studio is open.',
+          'The demo form sends no requests.',
         ],
       },
       'lovely-layers': {
-        kind: 'Concept site for a cake bakery',
-        summary:
-          'A showcase site for a made-up cake bakery, built to show local businesses what their website could look like.',
+        kind: 'Concept site · bakery',
+        summary: 'Build a cake and watch the illustration, cut slice and price change with each choice.',
         highlights: [
-          'Cake builder: pick flavour, size, frosting, decorations and writing, with a live drawing, a cut slice and the price.',
-          'Every cake is drawn in the browser, so there are no photos to load.',
-          'Order request form, reviews and opening hours with a live “open now / closed” badge (demo: nothing is sent).',
+          'The browser draws each combination of flavour, size, frosting and decorations.',
+          'The demo order form sends no requests.',
         ],
       },
       'prime-mover': {
-        kind: '3D anatomy web app',
-        summary:
-          'Pick an exercise and a 3D body lights up the muscles doing the work, ranked by how hard they work, with the research behind it. Made for personal trainers and their clients.',
+        kind: 'Personal project · 3D anatomy',
+        summary: 'Which muscles work during a squat? I mapped 128 exercises to 86 muscles on an interactive body that trainers can share with clients.',
         highlights: [
-          '128 exercises and 86 muscles on a male or female body you can turn, peel back layer by layer, or see as an x-ray.',
-          'Each muscle role has its own colour and pattern, so the body stays readable for colour-blind viewers.',
-          'Evidence for every exercise, with 71 cited studies, each one checked.',
-          'Works on a phone, and every exercise and muscle has its own link a trainer can send to a client. In English and Serbian.',
+          'Patterns distinguish muscle roles even when colours are hard to tell apart.',
+          'Rotate the model or peel back layers to inspect deeper muscles.',
+          'The app cites 71 studies and gives each exercise and muscle its own link in English and Serbian.',
         ],
       },
       framedoctor: {
-        kind: 'Windows app for smoother games',
-        summary:
-          'A small tray app that finds what really costs a PC frames in games, prepares the PC while you play, and explains each stutter.',
+        kind: 'Game performance',
+        summary: 'I matched each frame’s render time to other activity on the PC, so players can investigate what happened when a game stuttered.',
         highlights: [
-          'Health Check finds lost performance, such as a monitor stuck at 60 Hz or memory running below its rated speed, and fixes what it safely can.',
-          'Session Mode prepares the PC when a game starts and puts everything back when it closes, even after a crash.',
-          'Stutter Detective records every frame of a session and names what else was busy at each spike.',
-          'No “booster” tweaks and nothing injected into games. Nothing changes without your click, and every change can be undone.',
+          'Detects settings such as a high-refresh monitor running at 60 Hz.',
+          'Restores the previous settings when the game exits, even after a crash.',
         ],
       },
       keepitincheck: {
-        kind: 'Windows app for memory and CPU',
-        summary:
-          'A slim panel on the edge of the screen that shows which apps use your memory and processor, and safely closes the ones doing nothing.',
+        kind: 'Resource monitor',
+        summary: 'A side panel groups windows by app and explains which idle processes still use memory. You decide what to close.',
         highlights: [
-          'Live CPU and memory gauges, with multi-window apps such as browsers grouped into one row.',
-          'Spots idle apps and gives a plain reason for each, like “Idle for 47 min, no window, using 312 MB”.',
-          'Closes apps only after you confirm, and never touches Windows, security software or the app you are using.',
-          'Startup apps manager and a weekly report. Runs offline, with no tracking.',
+          'Excludes the active app, system processes and security software.',
+          'Tracks processor and memory use locally and produces a weekly report.',
         ],
       },
       disksweep: {
-        kind: 'Windows app for disk clean-up',
-        summary:
-          'Finds clutter on a drive that is safe to remove: empty folders, leftovers of uninstalled programs, programs you no longer use, and old temporary, large and downloaded files.',
+        kind: 'Disk clean-up',
+        summary: 'I designed clean-up around recovery. Each file has a risk rating and a reason for inclusion, with a way to restore removed files.',
         highlights: [
-          'Every item shows why it was listed and a risk level: Safe, Review or Risky.',
-          'Windows, installed programs, cloud-synced folders and code repositories can never be selected.',
-          'Nothing is deleted outright: items go to the Recycle Bin or to a quarantine you can restore from.',
-          'Offers a System Restore point before cleaning, and runs a program’s own uninstaller.',
+          'System folders, code repositories and cloud-synced folders are excluded.',
+          'Files go to the Recycle Bin or a restorable quarantine.',
         ],
       },
       projectanvil: {
-        kind: 'Project, task & knowledge workspace',
-        summary:
-          'An installable, offline-capable workspace for projects, tasks, notes, canvases, a relationship graph and decision records.',
+        kind: 'Personal project · team workspace',
+        summary: 'I designed the architecture for an offline-capable workspace that connects tasks, notes and decisions. AI agents implemented features under my review.',
         highlights: [
-          'Team workspaces with Viewer / Editor / Admin roles, live collaborative editing, mentions and notifications.',
-          'Recurring tasks with time-zone-aware reminders, bulk editing, and saved board, list and timeline views.',
-          'Security hardening, verified backups with rollback, and automated tests across all major browsers.',
-          'Built with an AI-assisted workflow: I set the architecture, standards and docs; AI agents implemented under my review.',
+          'Live editing with separate permissions for viewers, editors and admins.',
+          'Recurring reminders account for time zones. Backups are verified and support rollback.',
         ],
       },
       euronet: {
-        kind: 'Internal systems at Euronet Worldwide',
+        kind: 'Euronet Worldwide',
         year: '2022 — present',
-        summary: 'Automated invoicing, payment tracking and email reporting for finance and accounting teams.',
-        highlights: [
-          'Automated invoice generation and payment tracking.',
-          'Automated DCC email reports, with the report logic kept in the database.',
-          'Data pipelines that move and transform data between internal and external systems.',
-          'Streamlined financial operations and more accurate, timely reporting for decision-making.',
-        ],
+        summary: 'I built automated email reports for finance and accounting teams, keeping the reporting logic in the database.',
+        highlights: [],
       },
       'silicon-lottery': {
         kind: 'E-commerce web app (BSc thesis)',
@@ -236,7 +196,6 @@ export const en = {
   },
   process: {
     title: 'How we’ll work together',
-    lede: 'Four clear steps, with you involved at every one. No surprises on scope or price.',
     steps: [
       { title: 'Brief', text: 'A short call or email about your goals, pages and deadline. You get a clear, free quote.' },
       { title: 'Design', text: 'A layout and look that fit your brand, reviewed with you before any code is written.' },
@@ -245,58 +204,16 @@ export const en = {
     ],
   },
   hosting: {
-    title: 'Hosting, in your own account',
-    lede: 'Your website lives in a Cloudflare account that belongs to you, not to me. Setting it up takes about 10 minutes, and you never share a password.',
-    reasons: [
-      { title: 'You own it', text: 'Your website, domain and data stay in your account.' },
-      {
-        title: 'You control the costs',
-        text: 'Cloudflare is free for most small websites. If you ever upgrade to a paid plan, the bill goes to you.',
-      },
-      {
-        title: 'It stays secure',
-        text: 'You never share your password. You invite me as a member and can remove access at any time.',
-      },
-    ],
-    stepsTitle: 'How it works',
-    steps: [
-      {
-        title: 'Create a free account',
-        text: 'Sign up at dash.cloudflare.com/sign-up with your e-mail, confirm it, and turn on two-factor authentication.',
-      },
-      {
-        title: 'Invite me as a member',
-        text: 'In Manage account → Members, click Invite, enter my e-mail address and choose the Administrator role.',
-      },
-      {
-        title: 'I publish your site',
-        text: 'I set up the domain and publish the project into your account. You don’t need to do anything else, or have a GitHub account.',
-      },
-      {
-        title: 'You stay in control',
-        text: 'Billing and members stay with you only, and you can remove my access at any time. Your website stays in your account.',
-      },
-    ],
-    neverTitle: 'Never send anyone',
-    never: [
-      'Your Cloudflare password',
-      'Codes from your two-factor authentication app',
-      'Bank card details by e-mail or chat (you enter them yourself, under Billing)',
-      'Your “Global API Key”',
-    ],
-    costsTitle: 'Costs',
-    costs:
-      'The free plan is enough for most small websites. If yours outgrows it, I’ll tell you and you decide whether to upgrade: paid plans start at around 5 USD a month (prices may change).',
-    guideTitle: 'Step-by-step guide',
-    guideText: 'A two-page PDF with every click, to keep or forward to whoever manages your accounts.',
-    guideButton: 'Download the guide (PDF)',
-    guideOther: 'Also available in:',
+    title: 'Hosting in your own account',
+    lede: 'I deploy the site to your Cloudflare account. You keep control of the domain, billing and access. The setup guide explains how to invite me without sharing your password.',
+    guideButton: 'Download setup guide (PDF)',
+    guideOther: 'Other languages',
   },
   about: {
     title: 'About me',
     bio: [
-      'I’m a software developer with 4+ years building financial back-office and reporting systems at Euronet Worldwide. Alongside that, I build websites and web apps for businesses, from small-business sites to a complete project-management workspace.',
-      'A passion for gaming since childhood fuels the curiosity, creativity and problem-solving I bring to every project.',
+      'I’ve played games since childhood. When a game stutters, I want to know what else the computer was doing at that instant. That’s the question behind FrameDoctor.',
+      'I’m also into fitness. With Prime Mover, a trainer can show a client which muscles an exercise works, right there on a phone.',
     ],
     factsLabel: 'Quick facts',
     basedIn: 'Based in',
@@ -304,42 +221,39 @@ export const en = {
     languagesTitle: 'Languages',
     languages: ['Serbian — Native', 'English — Fluent'],
     interestsTitle: 'Interests',
-    interests: ['Software Engineering', 'AI-assisted Development', 'Gaming', 'Fitness'],
+    interests: ['Gaming', 'Fitness'],
   },
   skills: {
-    title: 'How I work and what I use',
-    lede: 'AI coding agents are part of my daily workflow. I use Claude Code and OpenAI Codex to plan, implement, test and document features, while I own the architecture, code review and quality gates.',
+    title: 'Engineering skills',
+    lede: 'I work with C#, .NET and SQL Server at Euronet. For client websites I use Vue and Vite. Select a tool to see where I’ve used it.',
     tablistLabel: 'Skill groups',
     groups: {
-      backend: { label: 'Backend', blurb: 'C# and .NET in production since 2022; Node.js and Express for full-stack projects.' },
+      backend: { label: 'Backend', blurb: 'I use C# and .NET for financial systems and Node.js with Express for independent web projects.' },
       frontend: {
         label: 'Frontend',
-        blurb: 'Vue 3 + Vite is my default for client sites and apps, with TypeScript where it pays off.',
+        blurb: 'I used TypeScript on the law office site and React with three.js for Prime Mover.',
       },
       data: {
         label: 'Data',
-        blurb: 'Stored procedures, query tuning and SSIS pipelines that move financial data between systems.',
+        blurb: 'I write stored procedures, tune queries and build SSIS pipelines for financial data.',
       },
       ai: {
         label: 'AI',
-        blurb: 'Agents plan, implement, test and document under my review — I own architecture and quality gates.',
+        blurb: 'On ProjectAnvil, I defined the architecture and coding standards, then reviewed the agents’ implementation.',
       },
       tools: {
         label: 'Tools',
-        blurb: 'Version control, containers, browser testing and edge hosting for shipping with confidence.',
+        blurb: 'I use Playwright for browser checks and Cloudflare Workers to serve client sites.',
       },
     },
     tiers: { core: 'Core', proficient: 'Proficient', familiar: 'Familiar' },
     usedIn: (n: number) => `Used in ${n} project${n === 1 ? '' : 's'}`,
-    readoutIn: 'in these projects:',
-    readoutNone: 'is part of my everyday work rather than one listed project.',
-    hint: 'Pick a tool to see which of my projects use it.',
-    workflowText: 'The rules, guardrails and process these agents work by are public:',
+    readoutIn: 'Related projects',
+    workflowText: 'I use Claude Code and OpenAI Codex for implementation, tests and documentation. My review process is public.',
     workflowLink: 'claude-workflow on GitHub',
   },
   experience: {
-    title: 'Experience',
-    lede: 'Most recent first. Open an entry for the details.',
+    title: 'Experience & education',
     roles: [
       {
         title: 'Software Application Developer',
@@ -348,23 +262,16 @@ export const en = {
         period: '2022 — present',
         points: [
           {
-            label: 'Financial back-office',
-            text: 'Build and maintain a system that automates invoice generation and payment tracking.',
+            label: 'Invoicing and payments',
+            text: 'I build and maintain the system that generates invoices and tracks payments for finance and accounting teams.',
           },
           {
             label: 'DCC reporting',
-            text: 'Built an automated email reporting solution for finance and accounting teams, with all report logic in complex stored procedures.',
+            text: 'I automated report delivery by email and implemented the report calculations in stored procedures. I also tune and deploy those procedures.',
           },
           {
             label: 'Data integration',
-            text: 'Design data pipelines that move and transform data between internal and external systems.',
-          },
-          {
-            label: 'Database optimization',
-            text: 'Write, tune and deploy advanced stored procedures, applying SQL best practices for data integrity, speed and scalability.',
-          },
-          {
-            text: 'Generate financial reports and work with cross-functional teams to align features with business needs.',
+            text: 'I design data pipelines that transform financial records as they move between internal and external systems.',
           },
         ],
       },
@@ -377,7 +284,6 @@ export const en = {
           {
             text: 'Deliver websites for small businesses — a law office, a construction company and a fitness coach — owning requirements, implementation, SEO, deployment and maintenance.',
           },
-          { text: 'Use AI coding agents to speed up delivery while keeping code reviewed, tested and documented.' },
         ],
       },
       {
@@ -406,24 +312,30 @@ export const en = {
         period: '2019 — 2023',
         points: [
           'Specialisation in object-oriented programming, with balanced back-end and front-end work.',
-          'Final thesis “Silicon Lottery”: a full-stack e-commerce app for computer components.',
+          'For my thesis I built Silicon Lottery, an online shop for computer components.',
         ],
       },
     ] as Education[],
   },
   contact: {
-    title: 'Have a project in mind?',
-    lede: 'Tell me about your business and what the site should do. I’ll reply with ideas and a free quote.',
-    emailButton: 'Email me about a project',
+    title: 'Let’s talk',
+    lede: 'Hiring an engineer? Tell me about the team and the role. For a website or app, send a short brief and your target launch date.',
+    emailButton: 'Email me',
     copyButton: 'Copy email',
     copyAria: 'Copy email address',
     copied: 'Email address copied',
     copyFailed: (email: string) => `Copy failed — the address is ${email}`,
-    mailSubject: 'New website project',
+    mailSubject: 'Portfolio enquiry',
     labels: { email: 'Email', linkedin: 'LinkedIn', github: 'GitHub', location: 'Location' },
   },
+  error: {
+    code: 'Error 404',
+    title: 'Page not found',
+    message: 'The link may be out of date or the page may have moved.',
+    back: 'Return to the portfolio',
+  },
   footer: {
-    built: 'Designed, built and hosted by me.',
+    built: 'I designed and built this site.',
     source: 'Source on GitHub',
     top: 'Back to top',
   },

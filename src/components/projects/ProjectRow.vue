@@ -12,7 +12,7 @@ const link = computed(() => resolveProjectLink(props.project, t.projects.links))
 </script>
 
 <template>
-  <li class="row" :class="{ 'row--linked': link.primary }" :data-project="project.id">
+  <li :id="`project-${project.id}`" tabindex="-1" class="row" :class="{ 'row--linked': link.primary }" :data-project="project.id">
     <div class="row__head">
       <h4 class="row__title">{{ project.title }}</h4>
       <span class="row__kind">{{ text.kind }}</span>

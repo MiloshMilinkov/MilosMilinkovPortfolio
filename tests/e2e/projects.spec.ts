@@ -12,8 +12,8 @@ test('groups twelve projects into client sites, concept sites and apps', async (
   await expect(page.locator('#projects .archive')).toHaveCount(0)
   await expect(page.locator('#projects').getByRole('heading', { level: 3 })).toHaveText([
     'Client websites',
+    'Applications & systems',
     'Concept sites',
-    'Apps and systems',
   ])
 })
 
@@ -49,7 +49,7 @@ test('desktop apps link to their source with a desktop-app note', async ({ page 
   ]) {
     const c = card(page, id!)
     await expect(c.locator('[data-status]')).toHaveText('Source only')
-    await expect(c).toContainText('Windows desktop app — view the source on GitHub.')
+    await expect(c).toContainText('Personal Windows app')
     await expect(c.getByRole('link', { name: /View source on GitHub/ })).toHaveAttribute(
       'href',
       `https://github.com/MiloshMilinkov/${repo}`,
@@ -99,9 +99,25 @@ test('my own live app sits with the apps, linking to the app and its source', as
   await expect(prime.getByRole('link', { name: /^Source/ })).toHaveAttribute('href', 'https://github.com/MiloshMilinkov/PrimeMover')
 })
 
-test('the hero counts only real client sites', async ({ page }) => {
+test('category links count client sites separately from demos and apps', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('#top')).toContainText('2 client sites live')
+  const index = page.getByRole('navigation', { name: 'Project categories' })
+  await expect(index.locator('span')).toHaveText(['2', '7', '3'])
+  await index.getByRole('link', { name: /Apps/ }).click()
+  await expect(card(page, 'prime-mover')).toBeInViewport()
+})
+
+test('screenshot preview opens by keyboard, closes with Escape and restores focus', async ({ page }) => {
+  await page.goto('/')
+  const open = card(page, 'prime-mover').getByRole('button', { name: /Enlarge screenshot/ })
+  await open.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Prime Mover' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', /prime-mover-1280.webp/)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(open).toBeFocused()
 })
 
 test('a project that is not hosted links to its repo and says so', async ({ page }) => {
@@ -112,15 +128,15 @@ test('a project that is not hosted links to its repo and says so', async ({ page
     'href',
     'https://github.com/MiloshMilinkov/ProjectAnvil',
   )
-  await expect(anvil).toContainText('Not publicly hosted — view the source on GitHub.')
+  await expect(anvil).toContainText('No hosted demo')
 })
 
 test('the classified project has no link and explains why', async ({ page }) => {
   await page.goto('/')
   const euronet = card(page, 'euronet')
-  await expect(euronet.locator('[data-status]')).toHaveText('Classified')
+  await expect(euronet.locator('[data-status]')).toHaveText('Internal')
   await expect(euronet.locator('a')).toHaveCount(0)
-  await expect(euronet).toContainText('Proprietary system under NDA — details on request.')
+  await expect(euronet).toContainText('Covered by a confidentiality agreement.')
 })
 
 test('clicking anywhere on a live card opens the site', async ({ page, context }) => {
@@ -163,4 +179,19 @@ test('technology names appear only in the workflow and hosting sections', async 
     expect(text.match(tools)?.[0] ?? null, (await section.getAttribute('id')) ?? '').toBeNull()
   }
   await expect(page.locator('#skills')).toContainText('Claude Code')
+})
+
+test('a phone can inspect full-resolution detail and dismiss the preview', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 })
+  await page.goto('/')
+  await card(page, 'advokat-vladic').getByRole('button', { name: /Enlarge/ }).click()
+  const preview = page.getByRole('dialog')
+  const shot = preview.getByRole('img')
+  await expect(shot).toBeVisible()
+  expect((await shot.boundingBox())!.width).toBeLessThanOrEqual(375)
+  await preview.getByRole('button', { name: 'Actual size' }).click()
+  await expect(shot).toHaveCSS('width', '1280px')
+  await expect(preview.getByRole('button', { name: 'Close preview' })).toBeInViewport()
+  await preview.getByRole('button', { name: 'Close preview' }).click()
+  await expect(preview).toBeHidden()
 })

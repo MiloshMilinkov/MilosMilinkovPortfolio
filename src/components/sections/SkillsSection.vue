@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from '../../i18n/index.ts'
 import { projects } from '../../data/projects.ts'
 import { site } from '../../data/site.ts'
@@ -9,24 +9,26 @@ import { projectsUsing } from '../../lib/skillUsage.ts'
 import ExternalLink from '../ui/ExternalLink.vue'
 import SectionHeading from '../ui/SectionHeading.vue'
 
-const TIER_SEGMENTS: Record<Skill['tier'], number> = { core: 3, proficient: 2, familiar: 1 }
-
 const { t } = useI18n()
-const activeGroup = ref<SkillGroup>(skillGroups[0]!)
+const activeGroup = ref<SkillGroup>(skillGroups[0])
 const selected = ref<Skill | null>(null)
 const tabRefs = ref<HTMLButtonElement[]>([])
 
-const skillsIn = (group: SkillGroup) => skills.filter((s) => s.group === group)
-const usageText = (id: string) => {
-  const n = projectsUsing(projects, id).length
-  return n === 0 ? '' : t.skills.usedIn(n)
-}
-const selectedProjects = computed(() => (selected.value ? projectsUsing(projects, selected.value.id) : []))
+const groups = skillGroups.map((group) => ({
+  group,
+  entries: skills.filter((skill) => skill.group === group).map((skill) => ({
+    skill,
+    examples: projectsUsing(projects, skill.id),
+  })),
+}))
 
 function selectTab(index: number, focus = false) {
   const count = skillGroups.length
   const i = (index + count) % count
-  activeGroup.value = skillGroups[i]!
+  const group = skillGroups[i]
+  if (!group) return
+  if (activeGroup.value !== group) selected.value = null
+  activeGroup.value = group
   if (focus) tabRefs.value[i]?.focus()
 }
 
@@ -54,16 +56,7 @@ function toggleSkill(skill: Skill) {
 <template>
   <section id="skills" class="section section--band skills" aria-labelledby="skills-title">
     <div class="container">
-      <SectionHeading
-        id="skills-title"
-        :title="t.skills.title"
-        :lede="t.skills.lede"
-      >
-        <p class="skills__workflow">
-          {{ t.skills.workflowText }}
-          <ExternalLink :href="site.workflow">{{ t.skills.workflowLink }}</ExternalLink>
-        </p>
-      </SectionHeading>
+      <SectionHeading id="skills-title" :title="t.skills.title" :lede="t.skills.lede" />
 
       <div class="skills__console card">
         <div class="skills__tabs" role="tablist" :aria-label="t.skills.tablistLabel" aria-orientation="horizontal">
@@ -87,7 +80,7 @@ function toggleSkill(skill: Skill) {
 
         <div class="skills__panels">
           <div
-            v-for="group in skillGroups"
+            v-for="{ group, entries } in groups"
             :id="`panel-${group}`"
             :key="group"
             class="skills__panel"
@@ -98,50 +91,46 @@ function toggleSkill(skill: Skill) {
           >
             <p class="skills__blurb">{{ t.skills.groups[group].blurb }}</p>
             <ul class="skills__grid">
-              <li v-for="skill in skillsIn(group)" :key="skill.id">
-                <button
+              <li v-for="{ skill, examples } in entries" :key="skill.id">
+                <component
+                  :is="examples.length ? 'button' : 'div'"
                   class="skill"
-                  type="button"
-                  :aria-pressed="selected?.id === skill.id ? 'true' : 'false'"
-                  @click="toggleSkill(skill)"
+                  :type="examples.length ? 'button' : undefined"
+                  :aria-pressed="examples.length ? selected?.id === skill.id : undefined"
+                  @click="examples.length && toggleSkill(skill)"
                 >
                   <span class="skill__label">{{ skill.label }}</span>
                   <span class="skill__meta">
-                    <span class="meter" aria-hidden="true">
-                      <i v-for="n in 3" :key="n" :class="{ on: n <= TIER_SEGMENTS[skill.tier] }" />
-                    </span>
-                    <span class="skill__tier">{{ t.skills.tiers[skill.tier] }}</span>
-                    <span v-if="usageText(skill.id)" class="skill__usage">{{ usageText(skill.id) }}</span>
+                    <span>{{ t.skills.tiers[skill.tier] }}</span>
+                    <span v-if="examples.length">{{ t.skills.usedIn(examples.length) }}</span>
                   </span>
-                </button>
+                </component>
+                <div v-if="selected?.id === skill.id" class="readout" aria-live="polite">
+                  <ul :aria-label="t.skills.readoutIn">
+                    <li v-for="project in examples" :key="project.id">
+                      <a :href="`#project-${project.id}`">{{ project.title }}</a>
+                    </li>
+                  </ul>
+                </div>
               </li>
             </ul>
           </div>
-
-          <div class="readout" aria-live="polite">
-            <template v-if="selected">
-              <p class="readout__title">
-                <strong>{{ selected.label }}</strong>
-                <span v-if="selectedProjects.length"> {{ t.skills.readoutIn }}</span>
-                <span v-else> {{ t.skills.readoutNone }}</span>
-              </p>
-              <ul v-if="selectedProjects.length" class="readout__list">
-                <li v-for="p in selectedProjects" :key="p.id">{{ p.title }}</li>
-              </ul>
-            </template>
-            <p v-else class="readout__hint">{{ t.skills.hint }}</p>
-          </div>
         </div>
       </div>
+      <p class="skills__workflow">
+        {{ t.skills.workflowText }}
+        <ExternalLink :href="site.workflow">{{ t.skills.workflowLink }}</ExternalLink>
+      </p>
     </div>
   </section>
 </template>
 
 <style scoped>
 .skills__workflow {
-  margin: 0;
+  margin: var(--space-5) 0 0;
   color: var(--muted);
-  max-width: 60ch;
+  max-width: 80ch;
+  font-size: 1rem;
 }
 
 .skills__console {
@@ -150,30 +139,30 @@ function toggleSkill(skill: Skill) {
 
 /* Segmented control */
 .skills__tabs {
-  display: inline-flex;
-  max-width: 100%;
-  gap: 2px;
-  padding: 4px;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.25);
-  scrollbar-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .skills__tab {
-  padding: 0.5em 1.1em;
+  padding: 0.5em 0.85em;
+  min-height: 2.75rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--muted);
   font-size: var(--step--1);
   font-weight: 600;
-  white-space: nowrap;
   cursor: pointer;
-  transition:
-    color 0.15s,
-    background-color 0.15s;
+}
+
+@media (max-width: 32rem) {
+  .skills__tab {
+    padding-inline: 0.5em;
+    flex-grow: 1;
+  }
 }
 
 .skills__tab:hover {
@@ -181,8 +170,8 @@ function toggleSkill(skill: Skill) {
 }
 
 .skills__tab[aria-selected='true'] {
-  background: var(--accent-gradient);
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .skills__panels {
@@ -202,7 +191,7 @@ function toggleSkill(skill: Skill) {
 .skills__grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: var(--space-3);
 }
 
@@ -210,19 +199,21 @@ function toggleSkill(skill: Skill) {
   display: grid;
   gap: var(--space-2);
   width: 100%;
-  height: 100%;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   background: rgb(255 255 255 / 0.03);
   text-align: left;
-  cursor: pointer;
   transition:
     border-color 0.15s,
     background-color 0.15s;
 }
 
-.skill:hover {
+button.skill {
+  cursor: pointer;
+}
+
+button.skill:hover {
   border-color: var(--border-strong);
   background: rgb(255 255 255 / 0.05);
 }
@@ -242,63 +233,23 @@ function toggleSkill(skill: Skill) {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-3);
+  justify-content: space-between;
   font-size: var(--step--1);
   color: var(--muted);
-}
-
-.meter {
-  display: inline-flex;
-  gap: 3px;
-}
-
-.meter i {
-  width: 14px;
-  height: 5px;
-  border-radius: 3px;
-  background: rgb(255 255 255 / 0.12);
-}
-
-.meter i.on {
-  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
-}
-
-.skill__usage {
-  color: var(--text);
 }
 
 .readout {
-  margin-top: var(--space-5);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border);
-  min-height: 5.5rem;
-}
-
-.readout__hint {
-  margin: 0;
-  color: var(--muted);
-}
-
-.readout__title {
-  margin-bottom: var(--space-3);
-  color: var(--muted);
-}
-
-.readout__title strong {
-  color: var(--text);
-}
-
-.readout__list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-5);
-}
-
-.readout__list li {
-  padding: 0.2em 0.75em;
-  border-radius: 8px;
-  background: rgb(255 255 255 / 0.05);
   font-size: var(--step--1);
+  padding: var(--space-3) var(--space-4);
+  color: var(--muted);
+}
+
+.readout ul {
+  list-style: none;
+}
+
+.readout a {
+  display: inline-block;
+  padding-block: var(--space-1);
 }
 </style>

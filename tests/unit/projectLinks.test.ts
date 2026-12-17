@@ -30,13 +30,13 @@ describe('resolveProjectLink', () => {
     expect(resolveProjectLink(p, links)).toEqual({
       primary: { href: 'https://github.com/x/src', label: 'View source on GitHub' },
       secondary: null,
-      note: 'Not publicly hosted — view the source on GitHub.',
+      note: 'No hosted demo',
     })
   })
 
   it('desktop app links to the repo with the desktop-app note', () => {
     const p = project({ id: 'app', status: 'source', desktop: true })
-    expect(resolveProjectLink(p, links).note).toBe('Windows desktop app — view the source on GitHub.')
+    expect(resolveProjectLink(p, links).note).toBe('Personal Windows app')
   })
 
   it('classified project has no link and the NDA note', () => {
@@ -44,7 +44,7 @@ describe('resolveProjectLink', () => {
     expect(resolveProjectLink(p, links)).toEqual({
       primary: null,
       secondary: null,
-      note: 'Proprietary system under NDA — details on request.',
+      note: 'Covered by a confidentiality agreement.',
     })
   })
 })

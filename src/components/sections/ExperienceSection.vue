@@ -1,17 +1,33 @@
 <script setup lang="ts">
+import type { Role } from '../../data/types.ts'
 import { useI18n } from '../../i18n/index.ts'
 import SectionHeading from '../ui/SectionHeading.vue'
 
 const { t } = useI18n()
+const entries: Role[] = [
+  ...t.experience.roles,
+  ...t.experience.education.map(({ degree, school, place, period, points }) => ({
+    title: degree,
+    org: school,
+    place,
+    period,
+    points: points.map((text) => ({ text })),
+  })),
+]
 </script>
 
 <template>
   <section id="experience" class="section experience" aria-labelledby="experience-title">
     <div class="container">
-      <SectionHeading id="experience-title" :title="t.experience.title" :lede="t.experience.lede" />
+      <SectionHeading id="experience-title" :title="t.experience.title" />
 
       <ol class="timeline">
-        <li v-for="(role, i) in t.experience.roles" :key="role.org + role.title" class="timeline__item">
+        <li
+          v-for="(role, i) in entries"
+          :key="role.org + role.title"
+          class="timeline__item"
+          :class="{ 'timeline__item--edu': i >= t.experience.roles.length }"
+        >
           <details class="entry" :open="i === 0">
             <summary class="entry__summary">
               <span class="entry__period">{{ role.period }}</span>
@@ -23,24 +39,8 @@ const { t } = useI18n()
             </summary>
             <ul class="entry__points">
               <li v-for="(point, j) in role.points" :key="j">
-                <strong v-if="point.label">{{ point.label }}: </strong>{{ point.text }}
+                <strong v-if="point.label">{{ point.label }}</strong>{{ point.text }}
               </li>
-            </ul>
-          </details>
-        </li>
-
-        <li v-for="edu in t.experience.education" :key="edu.school" class="timeline__item timeline__item--edu">
-          <details class="entry">
-            <summary class="entry__summary">
-              <span class="entry__period">{{ edu.period }}</span>
-              <span class="entry__heading">
-                <span class="entry__title">{{ edu.degree }}</span>
-                <span class="entry__org">{{ edu.school }}, {{ edu.place }}</span>
-              </span>
-              <span class="entry__toggle" aria-hidden="true" />
-            </summary>
-            <ul class="entry__points">
-              <li v-for="(point, j) in edu.points" :key="j">{{ point }}</li>
             </ul>
           </details>
         </li>
@@ -55,10 +55,10 @@ const { t } = useI18n()
   position: relative;
   list-style: none;
   padding: 0;
-  max-width: 62rem;
+  max-width: 68rem;
 }
 
-/* The brass rail with a node per entry. */
+/* One node per role or qualification. */
 .timeline::before {
   content: '';
   position: absolute;
@@ -109,7 +109,7 @@ const { t } = useI18n()
 }
 
 .entry__period {
-  padding-right: var(--space-6);
+  padding-right: var(--space-4);
   color: var(--accent);
   font-size: var(--step--1);
   font-weight: 600;
@@ -159,18 +159,21 @@ const { t } = useI18n()
   display: grid;
   gap: var(--space-3);
   margin: 0 0 var(--space-5) calc(var(--rail) + var(--space-5) + var(--space-5));
-  padding-left: 1.1em;
+  list-style: none;
+  line-height: 1.55;
   color: var(--muted);
   max-width: var(--measure);
 }
 
 .entry__points strong {
+  display: block;
   color: var(--text);
   font-weight: 600;
 }
 
-.entry__points li::marker {
-  color: var(--border-strong);
+.timeline__item:first-child .entry__org {
+  color: var(--mint);
+  font-weight: 550;
 }
 
 @media (max-width: 47.99rem) {
@@ -201,7 +204,7 @@ const { t } = useI18n()
   }
 
   .entry__points {
-    margin-left: calc(var(--space-5) + 1.1em);
+    margin-left: var(--space-5);
   }
 }
 </style>

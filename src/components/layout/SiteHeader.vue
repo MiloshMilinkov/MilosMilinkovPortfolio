@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { SECTION_IDS, navLinks } from '../../data/nav.ts'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { navLinks } from '../../data/nav.ts'
 import { useActiveSection } from '../../composables/useActiveSection.ts'
-import { localeInfo, useI18n } from '../../i18n/index.ts'
+import { useI18n } from '../../i18n/index.ts'
+import { site } from '../../data/site.ts'
 import Monogram from '../ui/Monogram.vue'
 import LanguagePicker from './LanguagePicker.vue'
 
-/** `minimal`: the 404 page — no section nav, just the mark and a way home. */
-const props = defineProps<{ minimal?: boolean }>()
-
-const { t, locale } = useI18n()
-// The 404 page is a single English page (minimal header), so it links to the English home.
-const homePath = props.minimal ? '/' : localeInfo[locale].path
-const active = props.minimal ? ref('') : useActiveSection([...SECTION_IDS])
+const { t } = useI18n()
+const active = useActiveSection()
 const open = ref(false)
 const button = ref<HTMLButtonElement | null>(null)
 const panel = ref<HTMLElement | null>(null)
@@ -50,48 +46,68 @@ function onKeydown(event: KeyboardEvent) {
 
 // Listen on the document while open: Safari does not focus a button on click,
 // so keystrokes after opening the menu with the mouse never reach the header.
-watch(open, (isOpen) => {
-  if (isOpen) document.addEventListener('keydown', onKeydown)
-  else document.removeEventListener('keydown', onKeydown)
+function outside(event: PointerEvent) {
+  const target = event.target as Node
+  if (!panel.value?.contains(target) && !button.value?.contains(target)) close()
+}
+
+let desktop: MediaQueryList | undefined
+function resetMenu() {
+  close()
+}
+
+onMounted(() => {
+  desktop = window.matchMedia('(min-width: 68rem)')
+  desktop.addEventListener('change', resetMenu)
 })
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
+watch(open, (isOpen, _, onCleanup) => {
+  if (!isOpen) return
+  document.addEventListener('keydown', onKeydown)
+  document.addEventListener('pointerdown', outside)
+  onCleanup(() => {
+    document.removeEventListener('keydown', onKeydown)
+    document.removeEventListener('pointerdown', outside)
+  })
+})
+onBeforeUnmount(() => desktop?.removeEventListener('change', resetMenu))
 </script>
 
 <template>
   <header class="site-header">
     <div class="site-header__bar container">
-      <a class="brand" :href="minimal ? homePath : '#top'" :aria-label="t.a11y.toTop">
+      <a class="brand" href="#top" :aria-label="t.a11y.toTop">
         <Monogram :size="32" />
-        <span class="brand__name" aria-hidden="true">Miloš Milinkov</span>
+        <span class="brand__name" aria-hidden="true">{{ site.name }}</span>
       </a>
 
-      <a v-if="minimal" class="btn btn--ghost site-header__home" :href="homePath">Back to the portfolio</a>
+      <button
+        ref="button"
+        class="menu-button"
+        type="button"
+        aria-controls="site-menu"
+        :aria-expanded="open ? 'true' : 'false'"
+        @click="toggle"
+      >
+        <span class="menu-button__bars" aria-hidden="true" />
+        <span class="menu-button__text">{{ t.header.menu }}</span>
+      </button>
 
-      <template v-else>
-        <button
-          ref="button"
-          class="menu-button"
-          type="button"
-          aria-controls="site-menu"
-          :aria-expanded="open ? 'true' : 'false'"
-          @click="toggle"
-        >
-          <span class="menu-button__bars" aria-hidden="true" />
-          <span class="menu-button__text">{{ t.header.menu }}</span>
-        </button>
-
-        <nav id="site-menu" ref="panel" class="site-nav" :class="{ 'is-open': open }" :aria-label="t.header.menu">
-          <ul class="site-nav__links">
-            <li v-for="id in navLinks" :key="id">
-              <a :href="`#${id}`" :aria-current="active === id ? 'true' : undefined" @click="close()">
-                {{ t.nav[id] }}
-              </a>
-            </li>
-          </ul>
-          <a class="btn btn--primary site-nav__cta" href="#contact" @click="close()">{{ t.header.cta }}</a>
-        </nav>
-        <LanguagePicker class="site-header__lang" />
-      </template>
+      <nav id="site-menu" ref="panel" class="site-nav" :class="{ 'is-open': open }" :aria-label="t.header.menu">
+        <ul class="site-nav__links">
+          <li v-for="id in navLinks" :key="id">
+            <a :href="`#${id}`" :aria-current="active === id ? 'true' : undefined" @click="close()">
+              {{ t.nav[id] }}
+            </a>
+          </li>
+        </ul>
+        <a
+          class="btn btn--ghost site-nav__cta"
+          href="#contact"
+          :aria-current="active === 'contact' ? 'true' : undefined"
+          @click="close()"
+        >{{ t.header.cta }}</a>
+      </nav>
+      <LanguagePicker class="site-header__lang" />
     </div>
   </header>
 </template>
@@ -101,9 +117,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(var(--bg-rgb) / 0.8);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgb(var(--bg-rgb) / 0.97);
   border-bottom: 1px solid var(--border);
 }
 
@@ -134,11 +148,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   flex: none;
 }
 
-.site-header__home {
-  min-height: 2.5rem;
-  font-size: var(--step--1);
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -147,18 +156,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
 .site-nav__links {
   display: flex;
-  gap: 2px;
-  padding: 4px;
+  gap: var(--space-1);
   list-style: none;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.03);
 }
 
 .site-nav__links a {
   display: inline-block;
-  padding: 0.45em 0.95em;
-  border-radius: 999px;
+  padding: 0.65em 0.8em;
   color: var(--muted);
   font-size: var(--step--1);
   font-weight: 500;
@@ -173,8 +177,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .site-nav__links a[aria-current='true'] {
-  color: var(--text);
-  background: rgb(255 255 255 / 0.08);
+  color: var(--accent);
 }
 
 .site-nav__cta {
@@ -194,7 +197,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     align-items: center;
     gap: var(--space-3);
     min-height: 2.75rem;
-    padding: 0 var(--space-4);
+    padding: 0 var(--space-3);
     border: 1px solid var(--border-strong);
     border-radius: 999px;
     background: rgb(255 255 255 / 0.04);
@@ -207,7 +210,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   .menu-button__bars,
   .menu-button__bars::before {
     display: block;
-    width: 16px;
+    width: 18px;
     height: 2px;
     border-radius: 2px;
     background: currentColor;
@@ -224,10 +227,22 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     top: 6px;
   }
 
+  .menu-button[aria-expanded='true'] .menu-button__bars {
+    transform: rotate(45deg);
+  }
+
+  .menu-button[aria-expanded='true'] .menu-button__bars::before {
+    top: 0;
+    transform: rotate(90deg);
+  }
+
   .site-nav {
     display: none;
     position: absolute;
     top: 100%;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -270,9 +285,14 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 /* Very narrow phones: logo only, and a bars-only menu button (names stay for screen readers). */
-@media (max-width: 25.99rem) {
+@media (max-width: 29.99rem) {
   .brand__name {
     display: none;
+  }
+
+  .menu-button {
+    min-width: 2.75rem;
+    justify-content: center;
   }
 
   .menu-button__text {

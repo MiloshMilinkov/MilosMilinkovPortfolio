@@ -21,11 +21,7 @@ const label = computed(() => t.projects.status[props.status])
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
-  padding: 0.2em 0.7em;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: rgb(255 255 255 / 0.04);
-  color: var(--muted);
+  color: var(--text);
   font-size: var(--step--1);
   font-weight: 500;
   white-space: nowrap;
@@ -39,9 +35,7 @@ const label = computed(() => t.projects.status[props.status])
 }
 
 .status--live {
-  color: var(--text);
-  border-color: rgb(var(--mint-rgb) / 0.35);
-  background: rgb(var(--mint-rgb) / 0.08);
+  color: var(--mint);
 }
 
 .status--live .status__dot {

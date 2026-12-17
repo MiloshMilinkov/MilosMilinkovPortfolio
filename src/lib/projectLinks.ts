@@ -41,7 +41,7 @@ export const isClientSite = (p: Project): boolean => p.status === 'live' && !p.c
 export type ProjectGroup = 'client' | 'concept' | 'apps'
 export type CardSize = 'large' | 'medium' | 'small'
 
-/** Work section: client sites, then concept sites, then everything that is not a website. */
+/** Work section: client sites, apps and systems, then concept sites. */
 export const projectGroup = (p: Project): ProjectGroup => (isClientSite(p) ? 'client' : p.concept ? 'concept' : 'apps')
 
 /** Client sites get large cards; apps with a screenshot medium; the rest small. */

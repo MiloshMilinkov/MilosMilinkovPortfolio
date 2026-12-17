@@ -20,13 +20,13 @@ const { t } = useI18n()
   <SiteHeader />
   <main id="main" tabindex="-1">
     <HeroSection />
-    <ServicesSection />
     <ProjectsSection />
+    <ExperienceSection />
+    <SkillsSection />
+    <ServicesSection />
     <ProcessSection />
     <HostingSection />
     <AboutSection />
-    <SkillsSection />
-    <ExperienceSection />
     <ContactSection />
   </main>
   <SiteFooter />

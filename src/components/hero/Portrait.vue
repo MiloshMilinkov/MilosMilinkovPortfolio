@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { site } from '../../data/site.ts'
 import { useI18n } from '../../i18n/index.ts'
 import ResponsiveImage from '../ui/ResponsiveImage.vue'
 
@@ -8,86 +7,63 @@ const { t } = useI18n()
 
 <template>
   <div class="portrait">
-    <figure class="portrait__frame card">
-      <ResponsiveImage
-        base="portrait"
-        :widths="[400, 506]"
-        sizes="(min-width: 56rem) 432px, min(24rem, 100vw)"
-        :alt="t.hero.portraitAlt"
-        :width="506"
-        :height="633"
-        eager
+    <!-- The offset contours follow the two long corners of the photograph. -->
+    <svg viewBox="0 0 400 460" class="portrait__lines" aria-hidden="true" focusable="false">
+      <path
+        v-for="i in 9"
+        :key="i"
+        :transform="`translate(${i * 8}, ${i * -4})`"
+        d="M30 0 H240 Q400 0 400 160 V436"
       />
-      <figcaption class="portrait__caption">
-        <span class="portrait__name">{{ site.name }}</span>
-        <span class="portrait__role">{{ t.hero.roleLine }}</span>
-      </figcaption>
-    </figure>
+      <path
+        v-for="i in 6"
+        :key="i"
+        :transform="`translate(${i * -7}, ${i * 4})`"
+        d="M0 24 V300 Q0 460 160 460 H370"
+      />
+    </svg>
+    <ResponsiveImage
+      base="portrait"
+      :widths="[400, 506]"
+      sizes="(min-width: 76rem) 384px, (min-width: 46rem) 32vw, 27vw"
+      :alt="t.hero.portraitAlt"
+      :width="506"
+      :height="633"
+      eager
+    />
   </div>
 </template>
 
 <style scoped>
 .portrait {
   position: relative;
-  margin: 0;
+  aspect-ratio: 400 / 460;
 }
 
-/* Soft orchid and violet light behind the photo. */
-.portrait::before {
-  content: '';
+.portrait__lines {
   position: absolute;
-  /* Horizontal spread stays inside the 2rem page gutter. */
-  inset: -12% -6% -6%;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.26), rgb(var(--accent-deep-rgb) / 0.14) 55%, transparent);
-  pointer-events: none;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(var(--accent-rgb) / 0.34);
+  stroke-width: 1;
 }
 
-/* On phones the photo is near full width: keep the glow inside the screen. */
-@media (max-width: 55.99rem) {
-  .portrait::before {
-    inset: -8% 0 -4%;
-  }
-}
-
-.portrait__frame {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  padding: 0;
-  border-radius: var(--radius-lg);
-}
-
-.portrait__frame :deep(picture),
-.portrait__frame :deep(img) {
+.portrait :deep(picture),
+.portrait :deep(img) {
   width: 100%;
   height: 100%;
 }
 
-.portrait__frame :deep(img) {
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.portrait__caption {
+.portrait :deep(picture) {
   position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  gap: 2px;
-  padding: 3.5rem var(--space-5) var(--space-5);
-  background: linear-gradient(to top, rgb(var(--bg-rgb) / 0.94), rgb(var(--bg-rgb) / 0.6) 55%, transparent);
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6% 40% 6% 40% / 5% 35% 5% 35%;
 }
 
-.portrait__name {
-  color: var(--text);
-  font-size: var(--step-1);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.portrait__role {
-  color: var(--muted);
-  font-size: var(--step--1);
+.portrait :deep(img) {
+  object-fit: cover;
+  object-position: center 25%;
 }
 </style>

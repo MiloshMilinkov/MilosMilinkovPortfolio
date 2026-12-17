@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { site } from '../../src/data/site'
 
 test.describe('experience', () => {
-  test('lists roles newest first, then education, with only the latest open', async ({ page }) => {
+  test('leads with the engineering role and keeps other entries collapsed', async ({ page }) => {
     await page.goto('/')
     const entries = page.locator('#experience details')
     await expect(entries).toHaveCount(4)
@@ -20,7 +20,7 @@ test.describe('experience', () => {
     const entries = page.locator('#experience details')
     await entries.nth(1).locator('summary').click()
     await expect(entries.nth(1)).toHaveAttribute('open', '')
-    await expect(entries.nth(1)).toContainText('Use AI coding agents to speed up delivery')
+    await expect(entries.nth(1)).toContainText('a law office, a construction company and a fitness coach')
 
     const kliker = entries.nth(2).locator('summary')
     await kliker.focus()

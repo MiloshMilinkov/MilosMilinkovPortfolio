@@ -1,5 +1,5 @@
-/** In-page sections, in page order. `top` is the hero (not in the nav). */
-export const SECTION_IDS = ['top', 'services', 'projects', 'process', 'hosting', 'about', 'skills', 'experience', 'contact'] as const
+/** In-page sections, in reading order. */
+export const SECTION_IDS = ['top', 'projects', 'experience', 'skills', 'services', 'process', 'hosting', 'about', 'contact'] as const
+export type SectionId = (typeof SECTION_IDS)[number]
 
-/** Sections linked from the header; labels come from the language files (nav). */
-export const navLinks = ['services', 'projects', 'process', 'hosting', 'about', 'contact'] as const
+export const navLinks = ['projects', 'experience', 'skills', 'services', 'about'] as const satisfies readonly SectionId[]

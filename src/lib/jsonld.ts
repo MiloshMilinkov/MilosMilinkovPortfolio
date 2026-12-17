@@ -1,7 +1,8 @@
 import { projects } from '../data/projects.ts'
 import { site } from '../data/site.ts'
 import { skills } from '../data/skills.ts'
-import { localeInfo, messages, type Locale } from '../i18n/index.ts'
+import { messages } from '../i18n/catalog.ts'
+import { localeInfo, type Locale } from '../i18n/index.ts'
 import { resolveProjectLink } from './projectLinks.ts'
 
 /**
@@ -22,7 +23,7 @@ export function buildJsonLd(locale: Locale = 'en'): Record<string, unknown> {
     name: site.name,
     alternateName: site.alternateName,
     jobTitle: t.meta.jobTitle,
-    description: t.hero.headline,
+    description: t.hero.lead,
     url: `${site.SITE_URL}/`,
     image: `${site.SITE_URL}/images/portrait-506.webp`,
     email: `mailto:${site.email}`,

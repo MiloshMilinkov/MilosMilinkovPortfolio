@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { profile } from '../../src/data/profile'
 import { projects } from '../../src/data/projects'
 import { site } from '../../src/data/site'
 import { skillGroups, skills } from '../../src/data/skills'
-import { messages } from '../../src/i18n'
+import { messages } from '../../src/i18n/catalog'
 import { validateProjects } from '../../src/lib/projectLinks'
 
-const allData = { site, profile, skills, skillGroups, projects, messages }
+const allData = { site, skills, skillGroups, projects, messages }
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') out.push(value)
@@ -46,11 +45,6 @@ describe('site content', () => {
       for (const url of [p.liveUrl, p.repoUrl].filter(Boolean)) expect(url).toMatch(/^https:\/\//)
     }
     for (const url of [site.SITE_URL, site.github, site.linkedin, site.repo]) expect(url).toMatch(/^https:\/\//)
-  })
-
-  it('stat tiles agree with the project data', () => {
-    // 'projects built' counts everything on GitHub, so it may exceed the listed projects.
-    expect(profile.stats.find((s) => s.id === 'projects')?.value).toBeGreaterThanOrEqual(projects.length)
   })
 
   it('every project has its text in every language', () => {

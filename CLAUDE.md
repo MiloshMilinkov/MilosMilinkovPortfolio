@@ -24,11 +24,11 @@ Vue 3 + TypeScript + Vite 8, prerendered to static HTML and hydrated with `creat
 
 ## Layout
 
-- `src/i18n/` — languages: `messages/en.ts` (defines the `Messages` shape), `sr.ts` (Serbian, Latin script), `ru.ts`; `index.ts` (locales, `useI18n()`), `head.ts` (per-language title, canonical, hreflang, OG, JSON-LD).
-- `src/data/` — non-text facts: `site.ts` (`SITE_URL`, links, OG/guide paths), `projects.ts` (ids, URLs, status, tech), `profile.ts` (stat numbers), `services.ts` (ids/icons), `skills.ts`, `nav.ts`.
+- `src/i18n/` — languages: `messages/en.ts` (defines the `Messages` shape), `sr.ts` (Serbian, Latin script), `ru.ts`; `index.ts` (locales, `useI18n()`), `catalog.ts` (all languages for build tools), `head.ts` (per-language title, canonical, hreflang, OG, JSON-LD).
+- `src/data/` — non-text facts: `site.ts` (`SITE_URL`, links, OG/guide paths), `projects.ts` (ids, URLs, status, tech), `services.ts` (ids/icons), `skills.ts`, `nav.ts`.
 - `src/lib/` — pure logic: project link rules, skill usage, JSON-LD, schematic art.
 - `src/components/` — `hero/`, `sections/`, `projects/`, `layout/`, `ui/` (Icon, cards, badges…).
-- `src/styles/` — `tokens.css` (palette, type scale), `base.css` (cards, buttons, pills), `fonts.css`.
+- `src/styles/` — `tokens.css` (palette, type scale), `base.css` (cards, buttons), `fonts.css`. Static `404.html` links shared CSS and `error.css` directly, without a client script.
 - `vite/seo-plugin.ts` — font preload, robots.txt and the hreflang sitemap; fills the head tokens only on the dev server. In a build, `scripts/prerender.mjs` fills them per language.
 - `scripts/` — `prerender.mjs`; `assets/` one-off generators (screenshots, icons, OG image).
 - `tests/unit` (Vitest), `tests/e2e` (Playwright + axe).
@@ -42,7 +42,7 @@ Vue 3 + TypeScript + Vite 8, prerendered to static HTML and hydrated with `creat
 - Projects: `status` is `live` (needs `liveUrl`), `source` (needs `repoUrl`) or `classified` (no URL). Fictional showcase sites get `concept: true`: shown as Live but never counted as client work.
 - New live project screenshots: add `image: '<id>'`, then `node scripts/assets/capture-screenshots.mjs [<id>]` (no id re-captures every live site).
 - Desktop-app screenshots (KeepItInCheck, DiskSweep): capture PNGs yourself (KeepItInCheck's built UI runs on mock data in a plain browser; a WPF window can be grabbed with PowerShell `PrintWindow`), then `node scripts/assets/frame-app-shots.mjs <id> <shot.png> [<shot2.png>]` places them on the site backdrop. Never use a capture that shows personal file paths.
-- The Work section groups projects automatically (`projectGroup` / `cardSize` in `src/lib/projectLinks.ts`): live + not concept → client sites, `concept` → concept sites, everything else → apps. Large (client) cards list highlights; smaller cards fold them into a "Key features" toggle. `desktop: true` gives a source-only project the desktop-app note.
+- The Work section groups projects automatically (`projectGroup` / `cardSize` in `src/lib/projectLinks.ts`): live without `concept` or `ownApp` → client sites, `concept` → concept sites, everything else → apps. Large (client) cards list highlights; smaller cards fold them into a "Key features" toggle. `desktop: true` gives a source-only project the desktop-app note.
 - `SITE_URL` in `src/data/site.ts` drives every absolute URL (canonical, OG, sitemap, JSON-LD).
 - Tool/technology names belong only in the workflow section (`#skills`) and the Hosting section (`#hosting`, which explains Cloudflare); an e2e test enforces it for the other sections.
 - Never publish the phone number or the CV PDF; tests check for `+381` / `tel:`.

@@ -11,7 +11,7 @@ const stepIcons: IconName[] = ['mail', 'edit', 'code', 'rocket']
 <template>
   <section id="process" class="section process" aria-labelledby="process-title">
     <div class="container">
-      <SectionHeading id="process-title" :title="t.process.title" :lede="t.process.lede" />
+      <SectionHeading id="process-title" :title="t.process.title" />
 
       <!-- A track: one node per step, joined by a line that runs from orchid to mint. -->
       <ol class="track">
@@ -101,7 +101,17 @@ const stepIcons: IconName[] = ['mail', 'edit', 'code', 'rocket']
 .track__step p {
   margin: 0;
   color: var(--muted);
-  max-width: 34ch;
+  max-width: 45ch;
+  font-size: 1rem;
+}
+
+.process {
+  padding-block: var(--space-7);
+}
+
+.process .container {
+  border-top: 1px solid var(--border-strong);
+  padding-top: var(--space-7);
 }
 
 /* Narrow screens: the track turns vertical, the line runs down the left. */

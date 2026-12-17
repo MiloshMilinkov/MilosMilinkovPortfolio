@@ -4,7 +4,6 @@ import ExternalLink from '../ui/ExternalLink.vue'
 import Monogram from '../ui/Monogram.vue'
 import { useI18n } from '../../i18n/index.ts'
 
-defineProps<{ minimal?: boolean }>()
 const { t } = useI18n()
 </script>
 
@@ -13,13 +12,13 @@ const { t } = useI18n()
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
         <Monogram :size="28" />
-        <p class="site-footer__owner">© 2026 Miloš Milinkov</p>
+        <p class="site-footer__owner">© 2026 {{ site.name }}</p>
       </div>
       <p class="site-footer__built">
         {{ t.footer.built }}
         <ExternalLink :href="site.repo">{{ t.footer.source }}</ExternalLink>
       </p>
-      <a v-if="!minimal" class="site-footer__top" href="#top">{{ t.footer.top }}</a>
+      <a class="site-footer__top" href="#top">{{ t.footer.top }}</a>
     </div>
   </footer>
 </template>

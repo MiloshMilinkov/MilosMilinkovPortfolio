@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-import { profile } from '../../src/data/profile'
 import { en } from '../../src/i18n/messages/en'
 
 test('hero leads with the offer and clear next steps', async ({ page }) => {
@@ -20,11 +19,16 @@ test('portrait is described, sized and prioritised', async ({ page }) => {
   await expect(img).toHaveAttribute('fetchpriority', 'high')
 })
 
-test('stats count up to their final values', async ({ page }) => {
+test('the first screen identifies both roles and offers a direct path to experience', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 })
   await page.goto('/')
-  await page.locator('#top .hero__stats').scrollIntoViewIfNeeded()
-  const expected = profile.stats.map((s) => `${s.value}${s.suffix}`)
-  await expect(page.locator('#top .stat__value')).toHaveText(expected, { timeout: 4000 })
+  const hero = page.locator('#top')
+  await expect(hero.getByText(en.hero.roleLine)).toBeInViewport()
+  await expect(hero.getByText(/Euronet Worldwide/)).toBeInViewport()
+  const experience = hero.getByRole('link', { name: 'Experience' })
+  await expect(experience).toBeInViewport()
+  await experience.click()
+  await expect(page.locator('#experience summary').first()).toBeInViewport()
 })
 
 test.describe('reduced motion', () => {

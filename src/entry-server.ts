@@ -10,6 +10,7 @@ import App from './App.vue'
 import NotFound from './NotFound.vue'
 import { createPortfolioApp } from './app'
 import { fillHead } from './i18n/head.ts'
+import { messages } from './i18n/catalog.ts'
 import { LOCALES, localeInfo, type Locale } from './i18n/index.ts'
 
 export { fillHead, LOCALES, localeInfo }
@@ -20,5 +21,5 @@ const pages: Record<Page, Component> = { home: App, '404': NotFound }
 
 /** Renders a page to HTML at build time (see scripts/prerender.mjs). */
 export async function render(page: Page, locale: Locale = 'en'): Promise<string> {
-  return renderToString(createPortfolioApp(pages[page], { ssr: true, locale }))
+  return renderToString(createPortfolioApp(pages[page], { ssr: true, locale, t: messages[locale] }))
 }

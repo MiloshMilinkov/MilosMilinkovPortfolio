@@ -39,8 +39,10 @@
     <noscript>
       <style>
         /* Without JavaScript the menu button cannot open the nav, so show the links instead. */
-        .menu-button { display: none !important; }
-        .site-nav { display: flex !important; position: static !important; flex-direction: row !important; flex-wrap: wrap; border: 0 !important; padding: 0 0 0.75rem !important; background: none !important; }
+        .menu-button, .project__expand, .skills__tabs, .readout, .contact__actions button { display: none !important; }
+        .skills__panel[hidden] { display: block !important; margin-top: 2rem; }
+        .site-header { position: static !important; }
+        .site-nav { max-height: none !important; display: flex !important; position: static !important; flex-direction: row !important; flex-wrap: wrap; border: 0 !important; padding: 0 0 0.75rem !important; background: none !important; }
         .site-nav__links { flex-direction: row !important; flex-wrap: wrap; }
         .site-nav__links a { font-size: 0.95rem !important; padding: 0.4em 0.8em !important; }
         .site-header__bar { flex-wrap: wrap; }
