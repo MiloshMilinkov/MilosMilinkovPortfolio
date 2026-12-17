@@ -5,7 +5,7 @@ const VUE_PROJECTS = ['Advokatska kancelarija Vladić', 'ARIZONALIFTS']
 
 test('every skill group is in the prerendered HTML', async ({ request }) => {
   const html = await (await request.get('/')).text()
-  const skills = html.slice(html.indexOf('id="skills"'), html.indexOf('id="experience"'))
+  const skills = html.slice(html.indexOf('id="skills"'), html.indexOf('id="services"'))
   for (const label of ['C#', 'Vue.js', 'Microsoft SQL Server', 'Claude Code', 'Playwright']) {
     expect(skills).toContain(label)
   }
@@ -68,4 +68,17 @@ test('links to the public rules and process behind the AI workflow', async ({ pa
   const link = page.locator('#skills').getByRole('link', { name: /claude-workflow on GitHub/ })
   await expect(link).toHaveAttribute('href', 'https://github.com/MiloshMilinkov/claude-workflow')
   await expect(link).toHaveAttribute('target', '_blank')
+})
+
+test('changing groups clears the previous selection and project links reach the correct card', async ({ page }) => {
+  await page.goto('/')
+  const skills = page.locator('#skills')
+  await skills.getByRole('button', { name: /C#/ }).click()
+  await expect(skills.locator('.readout a')).toHaveCount(3)
+  await skills.getByRole('tab', { name: 'Frontend' }).click()
+  await expect(skills.locator('.readout')).toHaveCount(0)
+  await skills.getByRole('button', { name: /Vue\.js/ }).click()
+  await skills.getByRole('link', { name: 'ARIZONALIFTS' }).click()
+  await expect(page).toHaveURL(/#project-arizonalifts$/)
+  await expect(page.locator('#project-arizonalifts')).toBeInViewport()
 })

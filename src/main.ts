@@ -15,4 +15,12 @@ import { localeFromHtmlLang, localeFromPath } from './i18n/index.ts'
 const locale = import.meta.env.DEV
   ? localeFromPath(location.pathname)
   : localeFromHtmlLang(document.documentElement.lang)
-createPortfolioApp(App, { ssr: !import.meta.env.DEV, locale }).mount('#app')
+// Each prerendered page preloads its own translation alongside this entry.
+const loadMessages = {
+  en: () => import('./i18n/messages/en.ts').then((m) => m.en),
+  sr: () => import('./i18n/messages/sr.ts').then((m) => m.sr),
+  ru: () => import('./i18n/messages/ru.ts').then((m) => m.ru),
+}
+
+const t = await loadMessages[locale]()
+createPortfolioApp(App, { ssr: !import.meta.env.DEV, locale, t }).mount('#app')

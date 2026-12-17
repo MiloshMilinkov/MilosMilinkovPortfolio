@@ -1,28 +1,36 @@
-import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { SECTION_IDS, type SectionId } from '../data/nav.ts'
 
-/**
- * Id of the section crossing the middle band of the viewport.
- * Returns 'top' on the server and until the observer reports.
- */
-export function useActiveSection(ids: string[]): Ref<string> {
-  const active = ref('top')
-  let observer: IntersectionObserver | undefined
+/** Track the section near the top of the viewport, including short sections at the end. */
+export function useActiveSection() {
+  const active = ref<SectionId>('top')
+  let frame = 0
+  let sections: { id: SectionId; el: HTMLElement | null }[] = []
+
+  function measure() {
+    frame = 0
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+    const current = sections.find(({ el }) => el && el.getBoundingClientRect().top <= window.innerHeight / 3)
+    const id = bottom ? 'contact' : current?.id ?? 'top'
+    active.value = id === 'process' || id === 'hosting' ? 'services' : id
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(measure)
+  }
 
   onMounted(() => {
-    if (!('IntersectionObserver' in window)) return
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) active.value = entry.target.id
-      },
-      // A thin band just above the middle of the viewport.
-      { rootMargin: '-40% 0px -55% 0px' },
-    )
-    for (const id of ids) {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    }
+    sections = SECTION_IDS.map((id) => ({ id, el: document.getElementById(id) })).reverse()
+    measure()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
   })
 
-  onBeforeUnmount(() => observer?.disconnect())
+  onBeforeUnmount(() => {
+    cancelAnimationFrame(frame)
+    window.removeEventListener('scroll', schedule)
+    window.removeEventListener('resize', schedule)
+  })
+
   return active
 }

@@ -1,0 +1,38 @@
+/* The static error page has no client entry or hydration. */
+.error-page {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.error-page header a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.error-page main {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: var(--space-5);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.error-page h1 {
+  font-size: var(--step-4);
+  letter-spacing: -0.05em;
+}
+
+.error-page p {
+  margin: 0;
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+
+.error-page .error-page__code {
+  color: var(--accent);
+}

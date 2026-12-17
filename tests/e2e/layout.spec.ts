@@ -2,12 +2,11 @@ import { expect, test } from '@playwright/test'
 import { site } from '../../src/data/site'
 
 const NAV: [string, string][] = [
-  ['Services', 'services'],
   ['Work', 'projects'],
-  ['Process', 'process'],
-  ['Hosting', 'hosting'],
+  ['Experience', 'experience'],
+  ['Skills', 'skills'],
+  ['Services', 'services'],
   ['About', 'about'],
-  ['Contact', 'contact'],
 ]
 const WEBKIT_TAB = 'WebKit (like Safari by default) does not move Tab focus to links'
 
@@ -29,7 +28,7 @@ test.describe('desktop navigation', () => {
     for (const [name, id] of NAV) {
       await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`)
     }
-    await expect(nav.getByRole('link', { name: 'Start a project' })).toHaveAttribute('href', '#contact')
+    await expect(nav.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#contact')
     await page.locator('#projects').scrollIntoViewIfNeeded()
     await expect(nav.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute('aria-current', 'true')
     await expect(nav.getByRole('link', { name: 'About', exact: true })).not.toHaveAttribute('aria-current', 'true')
@@ -62,9 +61,22 @@ test.describe('mobile menu', () => {
     await page.goto('/')
     const button = page.getByRole('button', { name: 'Menu' })
     await button.click()
-    // links + the Start a project button, then back to the menu button
+    // links + the Get in touch button, then back to the menu button
     for (let i = 0; i < NAV.length + 2; i++) await page.keyboard.press('Tab')
     await expect(button).toBeFocused()
+  })
+
+  test('closes on outside taps and clears the mobile focus trap on resize', async ({ page }) => {
+    await page.goto('/')
+    const button = page.getByRole('button', { name: 'Menu' })
+    await button.click()
+    await page.mouse.click(10, 700)
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await button.click()
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await expect(page.locator('.menu-button')).toHaveAttribute('aria-expanded', 'false')
+    await page.setViewportSize({ width: 375, height: 740 })
+    await expect(page.locator('#site-menu')).toBeHidden()
   })
 
   test('following a link closes the menu', async ({ page }) => {
@@ -101,4 +113,6 @@ test('404 page explains and links home', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
   await expect(page.getByRole('link', { name: 'Return to the portfolio' })).toHaveAttribute('href', '/')
   await expect(page.getByRole('banner').locator('svg.monogram')).toBeVisible()
+  await expect(page.getByRole('main')).toHaveCSS('display', 'grid')
+  await expect(page.getByRole('banner').getByRole('link')).toHaveCSS('display', 'inline-flex')
 })

@@ -53,11 +53,3 @@ export interface Education {
   period: string
   points: string[]
 }
-
-export interface Stat {
-  id: 'years' | 'projects' | 'pagespeed'
-  value: number
-  suffix: string
-  /** Set for scores: the tile draws a gauge filled to value / max. */
-  max?: number
-}

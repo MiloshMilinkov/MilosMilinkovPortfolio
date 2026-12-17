@@ -1,6 +1,7 @@
 import { site } from '../data/site.ts'
 import { buildJsonLd } from '../lib/jsonld.ts'
-import { LOCALES, localeInfo, messages, type Locale } from './index.ts'
+import { messages } from './catalog.ts'
+import { LOCALES, localeInfo, type Locale } from './index.ts'
 
 export const escapeAttr = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -53,5 +54,8 @@ export function fillHead(template: string, locale: Locale): string {
     const file = locale === 'ru' && cyrillic ? cyrillic : latin
     return file ? `<link rel="preload" href="/${file}" as="font" type="font/woff2" crossorigin>` : ''
   })
+  out = out.replace(/<!--messages:(\w+)=([^>]+)-->/g, (_, lang: string, file: string) =>
+    lang === locale ? `<link rel="modulepreload" crossorigin href="/${file}">` : '',
+  )
   return out.replace('<!--head-extra-->', headExtra(locale))
 }

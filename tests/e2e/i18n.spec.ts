@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { site } from '../../src/data/site'
-import { LOCALES, localeInfo, messages } from '../../src/i18n'
+import { messages } from '../../src/i18n/catalog'
+import { LOCALES, localeInfo } from '../../src/i18n'
 
 const decode = (s: string) => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"')
 
@@ -23,7 +24,10 @@ for (const locale of LOCALES) {
       }
       expect(html).toContain('hreflang="x-default"')
       expect(html.replace(/<[^>]+>/g, '')).toContain(t.hero.headline)
-      expect(html).not.toMatch(/__[A-Z_]+__/)
+      expect(html).not.toMatch(/__[A-Z_]+__|<!--messages:/)
+      expect(html.match(/rel="modulepreload" crossorigin href="\/assets\/(en|sr|ru)-/g)).toEqual([
+        `rel="modulepreload" crossorigin href="/assets/${locale}-`,
+      ])
     })
 
     test('hydrates without errors and shows translated sections', async ({ page }) => {
@@ -38,6 +42,22 @@ for (const locale of LOCALES) {
       await expect(page.locator('#hosting-title')).toHaveText(t.hosting.title)
       await expect(page.locator('#services-title')).toHaveText(t.services.title)
       expect(problems).toEqual([])
+    })
+
+    test('keeps the hero, projects and all skill tabs inside narrow and tablet screens', async ({ page }) => {
+      await page.goto(path)
+      for (const width of [320, 375, 768, 1024]) {
+        await page.setViewportSize({ width, height: 820 })
+        await page.evaluate(() => document.fonts.ready)
+        const overflow = await page.evaluate(() =>
+          [...document.querySelectorAll('h1, #top a, .project__title, #skills [role="tab"], #contact a')].filter((el) => {
+            const box = el.getBoundingClientRect()
+            return box.left < 0 || box.right > innerWidth
+          }).map((el) => el.textContent),
+        )
+        expect(overflow, `${width}px`).toEqual([])
+        await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+      }
     })
 
     test('offers the hosting guide in this language and the others', async ({ page }) => {

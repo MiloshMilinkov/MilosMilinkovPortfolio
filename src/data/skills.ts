@@ -1,7 +1,7 @@
 import type { Skill, SkillGroup } from './types.ts'
 
 /** Group order; labels and blurbs live in the language files (skills.groups). */
-export const skillGroups: SkillGroup[] = ['backend', 'frontend', 'data', 'ai', 'tools']
+export const skillGroups = ['backend', 'frontend', 'data', 'ai', 'tools'] as const satisfies readonly SkillGroup[]
 
 export const skills: Skill[] = [
   // Backend

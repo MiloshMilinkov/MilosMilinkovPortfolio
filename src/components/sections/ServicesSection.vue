@@ -14,7 +14,7 @@ const { t } = useI18n()
       <SectionHeading id="services-title" :title="t.services.title" :lede="t.services.lede" />
 
       <ul class="services__grid">
-        <li v-for="id in services" :key="id" class="service card">
+        <li v-for="id in services" :key="id" class="service">
           <div class="service__art"><ServiceArt :kind="id" /></div>
           <h3>{{ t.services.items[id].title }}</h3>
           <p class="service__summary">{{ t.services.items[id].summary }}</p>
@@ -24,7 +24,7 @@ const { t } = useI18n()
         </li>
       </ul>
 
-      <div class="services__cta card">
+      <div class="services__cta">
         <p>{{ t.services.ctaText }}</p>
         <a class="btn btn--primary" href="#contact">{{ t.services.ctaButton }}</a>
       </div>
@@ -40,38 +40,32 @@ const { t } = useI18n()
   list-style: none;
 }
 
+.services {
+  padding-bottom: 0;
+}
+
 .service {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-3) clamp(1.25rem, 1rem + 1vw, 1.75rem);
-}
-
-.service > :not(.service__art) {
-  margin-inline: clamp(0.5rem, 0.25rem + 0.8vw, 1rem);
-}
-
-/* Illustration panel: the scene on a softly lit surface. */
-.service__art {
   display: grid;
-  place-items: center;
-  padding: var(--space-5) var(--space-5) var(--space-4);
-  border-radius: calc(var(--radius) - 8px);
-  background:
-    radial-gradient(ellipse 70% 90% at 50% 0%, rgb(var(--accent-rgb) / 0.12), transparent 70%),
-    var(--surface-2);
-  border: 1px solid var(--border);
+  grid-template-columns: minmax(0, 1fr) 30%;
+  align-content: start;
+  align-items: center;
+  gap: var(--space-3);
+  padding: clamp(1.125rem, 2.25vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
-.service__art :deep(svg) {
-  max-width: 22rem;
+.service__art {
+  grid-area: 1 / 2;
 }
 
-.service h3 {
-  margin-top: var(--space-3);
+.service__summary,
+.service__includes {
+  grid-column: 1 / -1;
 }
 
 .service__summary {
+  font-size: 1rem;
   margin: 0;
   color: var(--muted);
 }
@@ -80,7 +74,6 @@ const { t } = useI18n()
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
-  margin-top: auto;
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
   font-size: var(--step--1);
@@ -93,7 +86,7 @@ const { t } = useI18n()
   justify-content: space-between;
   gap: var(--space-4);
   margin-top: var(--space-4);
-  padding: var(--space-5) clamp(1.25rem, 1rem + 1vw, 2rem);
+  padding-top: var(--space-5);
 }
 
 .services__cta p {
@@ -102,8 +95,13 @@ const { t } = useI18n()
   max-width: 52ch;
 }
 
-@media (max-width: 47.99rem) {
-  .services__grid,
+@media (max-width: 49.99rem) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 25rem), (50rem <= width < 60rem) {
   .service__includes {
     grid-template-columns: 1fr;
   }

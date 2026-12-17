@@ -6,14 +6,14 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section id="about" class="section about" aria-labelledby="about-title">
+  <section id="about" class="section section--band about" aria-labelledby="about-title">
     <div class="container about__grid">
       <div>
         <SectionHeading id="about-title" :title="t.about.title" />
         <p v-for="(paragraph, i) in t.about.bio" :key="i" :class="{ about__lead: i === 0 }">{{ paragraph }}</p>
       </div>
 
-      <aside class="about__facts card" :aria-label="t.about.factsLabel">
+      <aside class="about__facts" :aria-label="t.about.factsLabel">
         <div>
           <h3 class="about__facts-title">{{ t.about.basedIn }}</h3>
           <p>{{ t.about.location }}</p>
@@ -56,7 +56,8 @@ const { t } = useI18n()
 .about__facts {
   display: grid;
   gap: var(--space-5);
-  padding: var(--space-5);
+  border-left: 1px solid var(--border-strong);
+  padding-left: var(--space-6);
 }
 
 .about__facts p {
@@ -87,6 +88,12 @@ const { t } = useI18n()
 }
 
 @media (max-width: 55rem) {
+  .about__facts {
+    padding: 0;
+    border: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+
   .about__grid {
     grid-template-columns: 1fr;
   }

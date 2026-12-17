@@ -19,7 +19,7 @@ async function copyEmail() {
 }
 
 const linkedinLabel = decodeURIComponent(site.linkedin.replace('https://www.', '')).replace(/\/$/, '')
-const projectMail = `mailto:${site.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`
+const contactMail = `mailto:${site.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`
 const githubLabel = site.github.replace('https://', '')
 </script>
 
@@ -34,7 +34,7 @@ const githubLabel = site.github.replace('https://', '')
             :lede="t.contact.lede"
           />
           <div class="contact__actions">
-            <a class="btn btn--primary" :href="projectMail"><Icon name="mail" />{{ t.contact.emailButton }}</a>
+            <a class="btn btn--primary" :href="contactMail"><Icon name="mail" />{{ t.contact.emailButton }}</a>
             <button type="button" class="btn btn--ghost" :aria-label="t.contact.copyAria" @click="copyEmail">
               <Icon name="copy" />{{ t.contact.copyButton }}
             </button>
@@ -57,7 +57,7 @@ const githubLabel = site.github.replace('https://', '')
           </li>
           <li class="channel">
             <span class="channel__label">{{ t.contact.labels.location }}</span>
-            <span class="channel__value channel__value--plain">{{ t.about.location }}</span>
+            <span class="channel__value">{{ t.about.location }}</span>
           </li>
         </ul>
       </div>
@@ -101,14 +101,15 @@ const githubLabel = site.github.replace('https://', '')
 .channel {
   display: grid;
   gap: 2px;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: rgb(0 0 0 / 0.2);
+  padding-block: var(--space-2);
+}
+
+.channel + .channel {
+  border-top: 1px solid var(--border-strong);
 }
 
 .channel__label {
-  color: var(--subtle);
+  color: var(--muted);
   font-size: var(--step--1);
 }
 
@@ -121,12 +122,19 @@ const githubLabel = site.github.replace('https://', '')
 }
 
 a.channel__value:hover {
+  text-decoration: underline;
   color: var(--accent);
 }
 
 @media (max-width: 55.99rem) {
   .contact__panel {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 29rem) {
+  .contact__actions .btn {
+    padding-inline: 0.8em;
+    font-size: var(--step--1);
   }
 }
 </style>

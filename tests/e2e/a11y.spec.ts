@@ -14,7 +14,6 @@ test('home page has no WCAG A/AA violations', async ({ page }) => {
   for (const id of ['about', 'skills', 'experience', 'projects', 'contact']) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded()
   }
-  await page.waitForTimeout(1500) // let count-ups and transitions finish
   expect(await audit(page)).toEqual([])
 })
 
@@ -36,6 +35,13 @@ test.describe('mobile', () => {
     await page.getByRole('button', { name: 'Menu' }).click()
     expect(await audit(page)).toEqual([])
   })
+})
+
+test('expanded screenshot has a name and accessible controls', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /Enlarge screenshot of Prime Mover/ }).click()
+  await expect(page.getByRole('dialog', { name: 'Prime Mover' })).toBeVisible()
+  expect(await audit(page)).toEqual([])
 })
 
 test('404 page has no violations', async ({ page }) => {

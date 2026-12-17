@@ -50,6 +50,13 @@ export function seoPlugin(): Plugin {
           out = out.replace('<meta name="viewport"', `<!--font:latin=${latin};cyrillic=${cyrillic}-->\n    <meta name="viewport"`)
         }
 
+        // Preload just this page's message chunk to avoid a second request round trip before hydration.
+        for (const chunk of Object.values(ctx.bundle ?? {})) {
+          if (chunk.type !== 'chunk' || !chunk.isDynamicEntry) continue
+          const locale = LOCALES.find((l) => chunk.facadeModuleId?.endsWith(`/i18n/messages/${l}.ts`))
+          if (locale) out = out.replace('<!--head-extra-->', `<!--messages:${locale}=${chunk.fileName}--><!--head-extra-->`)
+        }
+
         if (ctx.server && out.includes('__LANG__')) out = fillHead(out, localeFromPath(ctx.originalUrl ?? '/'))
         return out
       },

@@ -4,7 +4,8 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from '@playwright/test'
 import { site } from '../../src/data/site.ts'
-import { LOCALES, messages } from '../../src/i18n/index.ts'
+import { messages } from '../../src/i18n/catalog.ts'
+import { LOCALES } from '../../src/i18n/index.ts'
 import { publicDir, root } from './lib.mjs'
 
 const browser = await chromium.launch()
@@ -14,13 +15,13 @@ await page.goto(pathToFileURL(path.join(root, 'scripts', 'assets', 'og-template.
 for (const locale of LOCALES) {
   const t = messages[locale]
   await page.evaluate(
-    ({ pill, headline, role }) => {
-      document.documentElement.lang = role.lang
-      document.getElementById('pill').textContent = pill
+    ({ location, headline, role, lang }) => {
+      document.documentElement.lang = lang
+      document.getElementById('location').textContent = location
       document.getElementById('headline').textContent = headline
-      document.getElementById('role').textContent = role.text
+      document.getElementById('role').textContent = role
     },
-    { pill: t.hero.pill, headline: t.hero.headline, role: { text: `${site.name} · ${t.hero.roleLine}`, lang: locale } },
+    { location: t.about.location, headline: t.hero.headline, role: t.hero.roleLine, lang: locale },
   )
   await page.evaluate(() => document.fonts.ready)
   const file = site.ogImage(locale).slice(1)

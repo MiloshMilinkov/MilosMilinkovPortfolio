@@ -23,7 +23,7 @@ withDefaults(
 .section-heading {
   display: grid;
   gap: var(--space-4);
-  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .section-heading--center {
@@ -33,8 +33,7 @@ withDefaults(
 
 h2 {
   font-size: var(--step-3);
-  max-width: 20ch;
-  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+  letter-spacing: -0.04em;
 }
 
 h2:focus {
@@ -49,7 +48,7 @@ h2:focus-visible {
 .section-heading__lede {
   margin: 0;
   color: var(--muted);
-  font-size: var(--step-1);
-  max-width: 52ch;
+  font-size: var(--step-0);
+  max-width: var(--measure);
 }
 </style>

@@ -1,7 +1,5 @@
 import { inject, type InjectionKey } from 'vue'
-import { en, type Messages } from './messages/en.ts'
-import { ru } from './messages/ru.ts'
-import { sr } from './messages/sr.ts'
+import type { Messages } from './messages/en.ts'
 
 export type { Messages }
 
@@ -25,8 +23,6 @@ export const localeInfo: Record<Locale, LocaleInfo> = {
   sr: { htmlLang: 'sr-Latn', ogLocale: 'sr_RS', path: '/sr/', name: 'Srpski', short: 'SR' },
   ru: { htmlLang: 'ru', ogLocale: 'ru_RU', path: '/ru/', name: 'Русский', short: 'RU' },
 }
-
-export const messages: Record<Locale, Messages> = { en, sr, ru }
 
 /** The locale whose <html lang> value is `htmlLang`; English when unknown. */
 export function localeFromHtmlLang(htmlLang: string): Locale {

@@ -10,14 +10,15 @@ import StatusBadge from '../ui/StatusBadge.vue'
 import { useI18n } from '../../i18n/index.ts'
 
 /** Image `sizes` per card size; must match the column breakpoints in ProjectsSection. */
-const SIZES: Record<CardSize, string> = {
-  large: '(min-width: 56rem) 560px, calc(100vw - 2rem)',
-  medium: '(min-width: 64rem) 560px, (min-width: 40rem) 50vw, calc(100vw - 2rem)',
-  small: '(min-width: 64rem) 370px, (min-width: 40rem) 50vw, calc(100vw - 2rem)',
-}
+const half = '(min-width: 44rem) 47vw, calc(100vw - 2rem)'
 
 const props = withDefaults(defineProps<{ project: Project; size?: CardSize }>(), { size: 'medium' })
+const emit = defineEmits<{ preview: [project: Project] }>()
 const { t } = useI18n()
+const sizes = computed(() => {
+  if (props.project.ownApp) return `(min-width: 60rem) 640px, ${half}`
+  return props.size === 'large' ? `(min-width: 76rem) 564px, ${half}` : `(min-width: 60rem) 370px, ${half}`
+})
 const text = computed(() => t.projects.items[props.project.id]!)
 const link = computed(() => resolveProjectLink(props.project, t.projects.links))
 /** Live websites sit in a browser frame that shows their address. */
@@ -39,10 +40,13 @@ function onCardClick(event: MouseEvent) {
 <template>
   <article
     class="project card"
-    :class="[`project--${size}`, `project--${project.status}`, { 'project--linked': link.primary }]"
+    :class="[
+      `project--${size}`,
+      { 'project--linked': link.primary, 'project--compact': !project.image, 'project--feature': project.ownApp },
+    ]"
     @click="onCardClick"
   >
-    <div class="project__media" :class="{ 'project__media--browser': host }">
+    <div class="project__media">
       <div v-if="host" class="browser-bar" aria-hidden="true">
         <span class="browser-bar__dots"><i /><i /><i /></span>
         <span class="browser-bar__url"><Icon name="lock" /><span class="browser-bar__host">{{ host }}</span></span>
@@ -52,26 +56,36 @@ function onCardClick(event: MouseEvent) {
           v-if="project.image"
           :base="`projects/${project.image}`"
           :widths="[640, 960, 1280]"
-          :sizes="SIZES[size]"
+          :sizes="sizes"
           :alt="(project.desktop || project.ownApp ? t.projects.appScreenshotAlt : t.projects.screenshotAlt)(project.title)"
           :width="1280"
           :height="800"
         />
         <SchematicArt v-else :seed="project.id" />
+        <button
+          v-if="project.image"
+          class="project__expand"
+          type="button"
+          :aria-label="t.projects.enlarge(project.title)"
+          aria-haspopup="dialog"
+          @click="emit('preview', project)"
+        >
+          <Icon name="expand" />
+        </button>
       </div>
     </div>
 
     <div class="project__body">
       <p class="project__meta">
         <StatusBadge :status="project.status" />
+        <span class="project__kind">{{ text.kind }}</span>
         <span v-if="text.year ?? project.year" class="project__year">{{ text.year ?? project.year }}</span>
       </p>
       <h4 class="project__title">{{ project.title }}</h4>
-      <p class="project__kind">{{ text.kind }}</p>
       <p class="project__summary">{{ text.summary }}</p>
       <!-- Large cards list their features; smaller cards fold them away to keep the grid easy to scan. -->
       <component :is="size === 'large' ? 'div' : 'details'" v-if="text.highlights.length" class="project__features">
-        <summary v-if="size !== 'large'">{{ t.projects.highlightsLabel }}</summary>
+        <summary v-if="size !== 'large'">{{ t.projects.highlightsLabel }}<span class="sr-only"> · {{ project.title }}</span></summary>
         <ul class="project__highlights check-list">
           <li v-for="(h, i) in text.highlights" :key="i"><Icon name="check" />{{ h }}</li>
         </ul>
@@ -83,13 +97,12 @@ function onCardClick(event: MouseEvent) {
           <ExternalLink
             v-if="link.primary"
             :href="link.primary.href"
-            class="btn project__primary"
-            :class="project.status === 'live' ? 'btn--primary' : 'btn--ghost'"
+            class="project__primary"
           >
-            {{ link.primary.label }}
+            {{ link.primary.label }}<span class="sr-only"> · {{ project.title }}</span><Icon name="external" />
           </ExternalLink>
           <ExternalLink v-if="link.secondary" :href="link.secondary.href" class="project__secondary">
-            {{ link.secondary.label }}
+            {{ link.secondary.label }}<span class="sr-only"> · {{ project.title }}</span>
           </ExternalLink>
         </div>
       </div>
@@ -117,9 +130,8 @@ function onCardClick(event: MouseEvent) {
 
 /* Media: a screenshot (in a browser frame for live sites) or generated art. */
 .project__media {
-  margin: var(--space-3) var(--space-3) 0;
+  position: relative;
   overflow: hidden;
-  border-radius: calc(var(--radius) - 8px);
   background: var(--surface-2);
   box-shadow: 0 0 0 1px var(--border);
 }
@@ -127,7 +139,7 @@ function onCardClick(event: MouseEvent) {
 .browser-bar {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   height: 2.25rem;
   padding: 0 var(--space-3);
   background: var(--surface-3);
@@ -166,12 +178,12 @@ function onCardClick(event: MouseEvent) {
   min-width: 0;
   max-width: 100%;
   margin-inline: auto;
-  padding: 0.15em 0.9em;
+  padding: 0.15em 0.65em;
   overflow: hidden;
   border-radius: 999px;
   background: rgb(0 0 0 / 0.22);
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -179,6 +191,12 @@ function onCardClick(event: MouseEvent) {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media (max-width: 22rem), (60rem <= width < 73rem) {
+  .browser-bar__dots {
+    display: none;
+  }
 }
 
 .browser-bar__url :deep(svg) {
@@ -203,11 +221,38 @@ function onCardClick(event: MouseEvent) {
 .project__shot :deep(img) {
   object-fit: cover;
   object-position: top;
-  transition: transform 0.6s var(--ease-out);
+  transition: transform 0.35s var(--ease-out);
 }
 
-.project--linked:hover .project__shot :deep(img) {
-  transform: scale(1.025);
+.project__expand {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  cursor: zoom-in;
+  background: rgb(var(--bg-rgb) / 0.88);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.project__expand svg {
+  width: 1.25rem;
+}
+
+.project__expand:hover,
+.project__expand:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project__media:hover .project__shot :deep(img) {
+    transform: scale(1.018);
+  }
 }
 
 /* Body */
@@ -216,7 +261,8 @@ function onCardClick(event: MouseEvent) {
   flex: 1;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-5) clamp(1.25rem, 1rem + 0.8vw, 1.75rem) clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  padding: clamp(1.125rem, 2vw, 1.65rem);
+  padding-bottom: var(--space-4);
 }
 
 .project__meta {
@@ -234,23 +280,26 @@ function onCardClick(event: MouseEvent) {
 }
 
 .project__title {
-  font-size: var(--step-2);
-  letter-spacing: -0.025em;
-}
-
-.project--small .project__title {
-  font-size: var(--step-1);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  letter-spacing: -0.028em;
 }
 
 .project__kind {
-  margin: calc(-1 * var(--space-2)) 0 0;
-  color: var(--accent);
-  font-size: var(--step--1);
-  font-weight: 500;
+  flex: 1 1 6rem;
+  color: var(--muted);
+  line-height: 1.4;
 }
 
 .project__summary {
   margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 1rem;
+}
+
+.project--large .project__summary,
+.project--feature .project__summary {
+  font-size: var(--step-0);
   color: var(--text);
 }
 
@@ -266,6 +315,7 @@ function onCardClick(event: MouseEvent) {
 details.project__features summary {
   display: inline-flex;
   align-items: center;
+  min-height: 2.5rem;
   gap: var(--space-2);
   color: var(--text);
   font-size: var(--step--1);
@@ -304,31 +354,131 @@ details.project__features .project__highlights {
 }
 
 .project__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
   margin-top: auto;
-  padding-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
 }
 
 .project__note {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   color: var(--subtle);
   font-size: var(--step--1);
 }
 
 .project__actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-5);
+  flex-wrap: wrap;
 }
 
-.project__actions .btn {
+.project__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   min-height: 2.75rem;
   font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project__actions a:hover {
+  text-decoration: underline;
+}
+
+.project__primary {
+  color: var(--accent);
+}
+
+.project__primary svg {
+  width: 1.05em;
+  height: 1.05em;
 }
 
 .project__secondary {
   color: var(--muted);
-  font-size: var(--step--1);
-  font-weight: 500;
+}
+
+.project--compact {
+  box-shadow: none;
+  background: transparent;
+  border-radius: 0;
+  border-width: 1px 0 0;
+}
+
+.project--compact .project__media {
+  display: none;
+}
+
+.project--compact .project__body {
+  padding-inline: 0;
+  gap: var(--space-2);
+}
+
+.project--compact .project__footer {
+  border: none;
+  padding: 0;
+}
+
+@media (min-width: 44rem) {
+  .project--compact {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .project--compact .project__media {
+    display: block;
+    width: 16%;
+    border-radius: var(--radius-sm);
+  }
+
+  .project--compact .project__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(11rem, 24%);
+    column-gap: var(--space-5);
+  }
+
+  .project--compact .project__footer {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    align-content: center;
+    margin: 0;
+  }
+}
+
+@container (min-width: 38rem) {
+  .project--small {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .project--small .project__media {
+    width: 50%;
+  }
+}
+
+@media (min-width: 60rem) {
+  .project--feature {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .project--feature .project__media {
+    width: 55%;
+  }
+
+  .project--feature .project__body {
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .project--feature .project__title {
+    font-size: var(--step-3);
+  }
 }
 </style>
